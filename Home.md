@@ -1,2 +1,7 @@
 <h1 align="center"><img align="center" src="https://github.com/EfazDev/roblox-bootstrap/blob/main/BootstrapImages/AppIcon.png?raw=true" width="40" height="40"> Efaz's Roblox Bootstrap Wiki</h1>
-<p align="center">Welcome! Look at the right side of the page if you need something!</h2>
+<p align="center">Welcome! Look at the right side of the page if you need something or the list below!</h2>
+
+<p align="center">-> <a href="https://github.com/EfazDev/roblox-bootstrap/wiki/Home">Home</a></p>
+<p align="center">-> <a href="https://github.com/EfazDev/roblox-bootstrap/wiki/Install">Install</a></p>
+<p align="center">-> <a href="https://github.com/EfazDev/roblox-bootstrap/wiki/Uninstall">Uninstall</a></p>
+<p align="center">-> <a href="https://github.com/EfazDev/roblox-bootstrap/wiki/Mods">Mods</a></p>
