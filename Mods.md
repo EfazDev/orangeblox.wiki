@@ -19,28 +19,28 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | Key | Description | Level |
 | --- | --- | --- |
 | onRobloxExit | Detect when Roblox closes | 0 [Normal] |
-| onRobloxLog | Detect every Roblox event | 3 [Red] |
+| onRobloxLog | Detect every Roblox event | 3 [Danger] |
 | onRobloxAppStart | Detect when Roblox starts | 0 [Normal] |
 | onRobloxAppLoginFailed | Detect when Roblox logging in fails | 0 [Normal] |
 | onRobloxPassedUpdate | Detect when the Roblox client passes the update check | 0 [Normal] |
-| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | 1 [Yellow] |
+| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | 1 [Warning] |
 | onLoadedFFlags | Detect when Roblox has loaded FFlags | 0 [Normal] |
-| onHttpResponse | Detect when HttpResponses are ran | 2 [Orange] |
-| onOtherRobloxLog | Detect when an unknown Roblox log is found | 3 [Red] |
-| onRobloxCrash | Detect when Roblox crashes | 1 [Yellow] |
+| onHttpResponse | Detect when HttpResponses are ran | 2 [Caution] |
+| onOtherRobloxLog | Detect when an unknown Roblox log is found | 3 [Danger] |
+| onRobloxCrash | Detect when Roblox crashes | 1 [Warning] |
 | onRobloxChannel | Detect the current Roblox channel | 0 [Normal] |
-| onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | 1 [Yellow] |
+| onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | 1 [Warning] |
 | onGameStart | Detect when game launching is starting including Job ID, Place ID and Roblox IP | 2 [Normal] |
 | onGameLoading | Detect when Roblox is loading any server | 1 [Normal] |
 | onGameLoadingNormal | Detect when Roblox is loading a public server [May bug] | 1 [Normal] |
 | onGameLoadingPrivate | Detect when Roblox is loading a private server | 2 [Normal] |
 | onGameLoadingReserved | Detect when Roblox is loading a reserved server | 2 [Normal] |
-| onGameLoadingParty | Detect when Roblox is loading a party [Not active] | 1 [Yellow] |
-| onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | 1 [Yellow] |
-| onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | 2 [Orange] |
-| onGameTeleport | Detect when Roblox is trying to teleport | 1 [Yellow] |
-| onGameTeleportFailed | Detect when teleporting fails | 1 [Yellow] |
-| onGameJoinInfo | Detect when Game Join Information is loaded | 2 [Orange] |
+| onGameLoadingParty | Detect when Roblox is loading a party [Not active] | 1 [Warning] |
+| onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | 1 [Warning] |
+| onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | 2 [Caution] |
+| onGameTeleport | Detect when Roblox is trying to teleport | 1 [Warning] |
+| onGameTeleportFailed | Detect when teleporting fails | 1 [Warning] |
+| onGameJoinInfo | Detect when Game Join Information is loaded | 2 [Caution] |
 | onGameJoined | Detect when Roblox loads a game fully | 0 [Normal] |
 | onGameLeaving | Detect when Roblox leaves a game fully | 0 [Normal] |
 | onGameDisconnected | Detect when the user disconnects from a game | 0 [Normal] |
@@ -55,17 +55,17 @@ def onGameJoined(data):
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
 | Key | Detection | Level |
 | --- | --- | --- |
-| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Red] |
-| editMainExecutable | "Main.py" | 3 [Red] |
-| editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 3 [Red] |
-| editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 3 [Red] |
-| editModScript | "ModScript.py" | 3 [Red] |
-| notifications | "MacOSNotification" | 1 [Yellow] |
-| configureModModes | "Mods" | 2 [Orange] |
-| configureRobloxBranding | "RobloxBrand" | 1 [Yellow] |
-| configureDeathSounds | "DeathSounds" | 1 [Yellow] |
-| configureCursors | "Cursors" | 1 [Yellow] |
-| configureAvatarMaps | "AvatarEditorMaps" | 1 [Yellow] |
+| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Danger] |
+| editMainExecutable | "Main.py" | 3 [Danger] |
+| editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 3 [Danger] |
+| editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 3 [Danger] |
+| editModScript | "ModScript.py" | 3 [Danger] |
+| notifications | "MacOSNotification" | 1 [Warning] |
+| configureModModes | "Mods" | 2 [Caution] |
+| configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
+| configureDeathSounds | "DeathSounds" | 1 [Warning] |
+| configureCursors | "Cursors" | 1 [Warning] |
+| configureAvatarMaps | "AvatarEditorMaps" | 1 [Warning] |
 
 ### EfazRobloxBootstrapAPI
 The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference!
@@ -101,7 +101,7 @@ else:
 
 ### EfazRobloxBootstrapAPI.getFastFlagConfiguration()
 Permission: getFastFlagConfiguration<br>
-Level: 1 [Yellow]<br>
+Level: 1 [Warning]<br>
 This gets the current user's FastFlagConfiguration data.
 
 > [!WARNING]
@@ -114,11 +114,11 @@ print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "somet
 
 ### EfazRobloxBootstrapAPI.setFastFlagConfiguration(configuration: dict, full: bool=False)
 Permission: setFastFlagConfiguration<br>
-Level: 2 [Orange]<br>
+Level: 2 [Caution]<br>
 This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!WARNING]
-> This may trigger security which is why it's marked Orange for danger scale.
+> This may trigger security which is why it's marked Caution in the danger scale.
 
 ```python 
 response = EfazRobloxBootstrapAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
@@ -126,11 +126,11 @@ response = EfazRobloxBootstrapAPI.setFastFlagConfiguration({"EFlagDiscordWebhook
 
 ### EfazRobloxBootstrapAPI.saveFastFlagConfiguration(configuration: dict, full: bool=False)
 Permission: saveFastFlagConfiguration<br>
-Level: 2 [Orange]<br>
+Level: 2 [Caution]<br>
 This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!WARNING]
-> This may trigger security which is why it's marked Orange for danger scale.
+> This may trigger security which is why it's marked Caution in the danger scale.
 
 ```python 
 response = EfazRobloxBootstrapAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
@@ -138,7 +138,7 @@ response = EfazRobloxBootstrapAPI.saveFastFlagConfiguration({"EFlagDiscordWebhoo
 
 ### EfazRobloxBootstrapAPI.displayNotification(title="Mod Script", message="A mod script message!")
 Permission: displayNotification<br>
-Level: 1 [Yellow]<br>
+Level: 1 [Warning]<br>
 This sends a notification through the bootstrap into the current user's computer depending on the OS.
 
 ```python 
@@ -169,7 +169,7 @@ mods = EfazRobloxBootstrapAPI.generateModsManifest() # ->
 
 ### EfazRobloxBootstrapAPI.sendBloxstrapRPC(command: str="SetRichPresence", data: Union[EfazRobloxBootstrapAPI.BloxstrapRichPresence, dict, str]={}, disableWebhook=True)
 Permission: sendBloxstrapRPC<br>
-Level: 2 [Orange]<br>
+Level: 2 [Caution]<br>
 This changes the current Discord Presence if found using BloxstrapRPC. If disableWebhook is enabled, the Discord webhook notification is disabled. [Original Example from Bloxstrap in Roblox Lua](https://github.com/bloxstraplabs/bloxstrap/wiki/Integrating-Bloxstrap-functionality-into-your-game#function-setrichpresence)
 
 ```python 
@@ -212,7 +212,7 @@ latest_roblox_version = EfazRobloxBootstrapAPI.getLatestRobloxVersion() # ->
 
 ### EfazRobloxBootstrapAPI.getInstalledRobloxVersion()
 Permission: getInstalledRobloxVersion<br>
-Level: 1 [Yellow]<br>
+Level: 1 [Warning]<br>
 This gets the current Roblox version installed including the channel the user is connected to.
 
 ```python 
@@ -227,7 +227,7 @@ current_roblox_version = EfazRobloxBootstrapAPI.getInstalledRobloxVersion() # ->
 
 ### EfazRobloxBootstrapAPI.getRobloxInstallFolder()
 Permission: getRobloxInstallationFolder<br>
-Level: 2 [Orange]<br>
+Level: 2 [Caution]<br>
 This gets where Roblox is installed at. This may change between versions or operating systems.
 
 ```python 
@@ -236,7 +236,7 @@ current_roblox_location = EfazRobloxBootstrapAPI.getRobloxInstallFolder() # -> "
 
 ### EfazRobloxBootstrapAPI.getIfRobloxIsOpen(pid="")
 Permission: getIfRobloxIsOpen<br>
-Level: 1 [Yellow]<br>
+Level: 1 [Warning]<br>
 This gets if Roblox is currently open using the following PID provided if got or using the latest open Roblox window.
 
 ```python 
@@ -245,7 +245,7 @@ is_roblox_opened = EfazRobloxBootstrapAPI.getIfRobloxIsOpen() # -> True
 
 ### EfazRobloxBootstrapAPI.getLatestRobloxPid()
 Permission: getLatestRobloxPid<br>
-Level: 1 [Yellow]<br>
+Level: 1 [Warning]<br>
 Get the latest Roblox window PID opened
 
 ```python 
