@@ -50,7 +50,7 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameLeaving | Detect when Roblox leaves a game fully | `str - [FLog::SingleSurfaceApp] leaveUGCGameInternal` | 0 [Normal] |
 | onGameDisconnected | Detect when the user disconnects from a game | `dict - {"code": 0, "message": ".."}` | 0 [Normal] |
 
-If it says .. for the data provided, it means it would be too long but gives points out anyway.
+If it says ".." for the data providing, it means it would be too long but gives point out anyway.
 In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
 ```python 
 def onGameJoined(data):
