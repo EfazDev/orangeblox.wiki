@@ -16,35 +16,36 @@ Mod Mode Scripts allow you to run Python scripts while using events from your ru
 
 ### Roblox Events
 These permissions are for detecting events from the Roblox logs from the RobloxFastFlagsInstaller executable. Here's a list of permissions that could be used:
-| Key | Description | Level |
-| --- | --- | --- |
-| onRobloxExit | Detect when Roblox closes | 0 [Normal] |
-| onRobloxLog | Detect every Roblox event | 3 [Danger] |
-| onRobloxAppStart | Detect when Roblox starts | 0 [Normal] |
-| onRobloxAppLoginFailed | Detect when Roblox logging in fails | 0 [Normal] |
-| onRobloxPassedUpdate | Detect when the Roblox client passes the update check | 0 [Normal] |
-| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | 1 [Warning] |
-| onLoadedFFlags | Detect when Roblox has loaded FFlags | 0 [Normal] |
-| onHttpResponse | Detect when HttpResponses are ran | 2 [Caution] |
-| onOtherRobloxLog | Detect when an unknown Roblox log is found | 3 [Danger] |
-| onRobloxCrash | Detect when Roblox crashes | 1 [Warning] |
-| onRobloxChannel | Detect the current Roblox channel | 0 [Normal] |
-| onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | 1 [Warning] |
-| onGameStart | Detect when game launching is starting including Job ID, Place ID and Roblox IP | 2 [Normal] |
-| onGameLoading | Detect when Roblox is loading any server | 1 [Normal] |
-| onGameLoadingNormal | Detect when Roblox is loading a public server [May bug] | 1 [Normal] |
-| onGameLoadingPrivate | Detect when Roblox is loading a private server | 2 [Normal] |
-| onGameLoadingReserved | Detect when Roblox is loading a reserved server | 2 [Normal] |
-| onGameLoadingParty | Detect when Roblox is loading a party [Not active] | 1 [Warning] |
-| onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | 1 [Warning] |
-| onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | 2 [Caution] |
-| onGameTeleport | Detect when Roblox is trying to teleport | 1 [Warning] |
-| onGameTeleportFailed | Detect when teleporting fails | 1 [Warning] |
-| onGameJoinInfo | Detect when Game Join Information is loaded | 2 [Caution] |
-| onGameJoined | Detect when Roblox loads a game fully | 0 [Normal] |
-| onGameLeaving | Detect when Roblox leaves a game fully | 0 [Normal] |
-| onGameDisconnected | Detect when the user disconnects from a game | 0 [Normal] |
+| Key | Description | Providing Data | Level |
+| --- | --- | --- | --- |
+| onRobloxExit | Detect when Roblox closes | `str - ..` | 0 [Normal] |
+| onRobloxLog | Detect every Roblox event | `dict - {"eventName": "onRobloxAppStart", "data": "..", "isLine": True}` | 3 [Danger] |
+| onRobloxAppStart | Detect when Roblox starts | `str - [FLog::SingleSurfaceApp] initializeWithAppStarter` | 0 [Normal] |
+| onRobloxAppLoginFailed | Detect when Roblox logging in fails | `str - [FLog::Warning] WebLogin authentication is failed and App is quitting` | 0 [Normal] |
+| onRobloxPassedUpdate | Detect when the Roblox client passes the update check | `str - [FLog::UpdateController] Update check thread: updateRequired FALSE` | 0 [Normal] |
+| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | `dict - Data is unfiltered so validate "command" and "data"` | 1 [Warning] |
+| onLoadedFFlags | Detect when Roblox has loaded FFlags | `str - [FLog::Output] LoadClientSettingsFromLocal` | 0 [Normal] |
+| onHttpResponse | Detect when HttpResponses are ran | `str/dict - ..}` | 2 [Caution] |
+| onOtherRobloxLog | Detect when an unknown Roblox log is found | `str - ..` | 3 [Danger] |
+| onRobloxCrash | Detect when Roblox crashes | `str - RBXCRASH:` | 1 [Warning] |
+| onRobloxChannel | Detect the current Roblox channel | `dict - {"channel": "LIVE"}` | 0 [Normal] |
+| onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | `str - Roblox::terminateWaiter` | 1 [Warning] |
+| onGameStart | Detect when game launching is starting including Job ID, Place ID and Roblox IP | `dict - {"jobId": "00000000-0000-0000-0000-000000000000", "placeId": 0, "ip": "123.45.67.89"}` | 2 [Normal] |
+| onGameLoading | Detect when Roblox is loading any server | `str - [FLog::SingleSurfaceApp] launchUGCGameInternal` | 1 [Normal] |
+| onGameLoadingNormal | Detect when Roblox is loading a public server [May bug] | `dict - {"url": "..", "data": ..}` | 1 [Normal] |
+| onGameLoadingPrivate | Detect when Roblox is loading a private server | `dict - {"url": "..", "data": ..}` | 2 [Normal] |
+| onGameLoadingReserved | Detect when Roblox is loading a reserved server | `dict - {"url": "..", "data": ..}` | 2 [Normal] |
+| onGameLoadingParty | Detect when Roblox is loading a party [Not active] | `dict - {"url": "..", "data": ..}` | 1 [Warning] |
+| onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | `dict - {"device_name": "Microphone", "device_uuid": "00000000-0000-0000-0000-000000000000", "device_index": 0, "connection_divisons": "1/2/3/4"}` | 1 [Warning] |
+| onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | `dict - {"connected_address": "123.45.67.89", "connected_port": 1234, "connected_rcc_address": "10.23.45.6", "connected_rcc_port": 1234}` | 2 [Caution] |
+| onGameTeleport | Detect when Roblox is trying to teleport | `str - [FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl` | 1 [Warning] |
+| onGameTeleportFailed | Detect when teleporting fails | `str - raiseTeleportInitFailedEvent` | 1 [Warning] |
+| onGameJoinInfo | Detect when Game Join Information is loaded | `str - {"placeId": int, "jobId": str, "username": str, "userId": int, "displayName": str, "universeId": int, "isTeleport": bool, "followUserId": int}` | 2 [Caution] |
+| onGameJoined | Detect when Roblox loads a game fully | `dict - {"ip": "127.0.0.1", "port": 443}` | 0 [Normal] |
+| onGameLeaving | Detect when Roblox leaves a game fully | `str - [FLog::SingleSurfaceApp] leaveUGCGameInternal` | 0 [Normal] |
+| onGameDisconnected | Detect when the user disconnects from a game | `dict - {"code": 0, "message": ".."}` | 0 [Normal] |
 
+If it says .. for the data provided, it means it would be too long but gives points out anyway.
 In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
 ```python 
 def onGameJoined(data):
