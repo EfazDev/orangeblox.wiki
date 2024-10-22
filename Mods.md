@@ -11,6 +11,9 @@ Manifest.json is a JSON file used for data that can be determined by the bootstr
 | mod_script_requirements | This is a list of requirements your mod mode script needs permission for such as functions for the EfazRobloxBootstrapAPI. Some may be automatically added. | list | `["onGameDisconnected", "sendBloxstrapRPC"]` |
 | needed_python_modules | This is a list of python modules that are needed and are available to all users using pip. | list | `["requests"]` |
 
+## Content/ExtraContent Mods
+If the user has enabled the mod through Mods Manager, the system will add any contents inside the Mod directory except ModScript.py, Manifest.json and Configuration into /Applications/Roblox/Contents/Resources for macOS or Roblox Version Folder (C:\Users\Efaz\AppData\Local\Roblox\Versions\version-blahblahblah\) for Windows.
+
 ## Mod Mode Scripts
 Mod Mode Scripts allow you to run Python scripts while using events from your running Roblox game or functions from the bootstrap!
 
