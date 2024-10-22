@@ -13,7 +13,8 @@ Manifest.json is a JSON file used for data that can be determined by the bootstr
 
 ## Content/ExtraContent Mods
 If the user has enabled the mod through Mods Manager, the system will add/overwrite contents from inside the Mod directory (excluding ModScript.py, Manifest.json and Configuration) to /Applications/Roblox/Contents/Resources/ for macOS or C:\Users\???\AppData\Local\Roblox\Versions\version-???\ for Windows.
-`/Applications/EfazRobloxBootstrap.app/Contents/Resources/Mods/Template/contents/a.png -> /Applications/Roblox/Contents/Resources/contents/a.png`
+
+```/Applications/EfazRobloxBootstrap.app/Contents/Resources/Mods/Template/contents/a.png -> /Applications/Roblox/Contents/Resources/contents/a.png```
 
 ## Mod Mode Scripts
 Mod Mode Scripts allow you to run Python scripts while using events from your running Roblox game or functions from the bootstrap!
