@@ -1,0 +1,250 @@
+A mod is a package that can be used to edit your Roblox client like changing your icons or add more functionality using files. One way to get started is by using the Template mod inside the Mods folder. This will include a "contents" and "ExtraContent" folder, ModScript.py and a Manifest.json. If you want, you may find mods inside the [Bloxstrap Discord server.](https://discord.gg/nKjV3mGq6R)
+
+## Setting up Manifest.json
+Manifest.json is a JSON file used for data that can be determined by the bootstrap. Using this, you can define the name, version and Mod Mode Script requirements! You may use these keys here to determine what to put in your mod!
+
+| Key | Description | Type | Example |
+| --- | --- | --- | --- |
+| name | This defines the name of your Mod. | str | `"My Very Own Mod!"` |
+| version | This defines the current version number of your mod. | str | `"1.0.0"` |
+| mod_script | This is a boolean that defines if your mod uses a Mod Mode Script or not. | bool | `true` |
+| mod_script_requirements | This is a list of requirements your mod mode script needs permission for such as functions for the EfazRobloxBootstrapAPI. Some may be automatically added. | list | `["onGameDisconnected", "sendBloxstrapRPC"]` |
+| needed_python_modules | This is a list of python modules that are needed and are available to all users using pip. | list | `["requests"]` |
+
+## Mod Mode Scripts
+Mod Mode Scripts allow you to run Python scripts while using events from your running Roblox game or functions from the bootstrap!
+
+### Roblox Events
+These permissions are for detecting events from the Roblox logs from the RobloxFastFlagsInstaller executable. Here's a list of permissions that could be used:
+| Key | Description | Level |
+| --- | --- | --- |
+| onRobloxExit | Detect when Roblox closes | 0 [Normal] |
+| |  | 0 [Normal] |
+| |  | 0 [Normal] |
+| |  | 0 [Normal] |
+| |  | 0 [Normal] |
+| |  | 0 [Normal] |
+
+### Auto-Detected Permissions
+Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
+| Key | Detection | Level |
+| --- | --- | --- |
+| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Red] |
+| editMainExecutable | "Main.py" | 3 [Red] |
+| editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 3 [Red] |
+| editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 3 [Red] |
+| editModScript | "ModScript.py" | 3 [Red] |
+| notifications | "MacOSNotification" | 1 [Yellow] |
+| configureModModes | "Mods" | 2 [Orange] |
+| configureRobloxBranding | "RobloxBrand" | 1 [Yellow] |
+| configureDeathSounds | "DeathSounds" | 1 [Yellow] |
+| configureCursors | "Cursors" | 1 [Yellow] |
+| configureAvatarMaps | "AvatarEditorMaps" | 1 [Yellow] |
+
+### EfazRobloxBootstrapAPI
+The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference!
+
+```python 
+from EfazRobloxBootstrapAPI import EfazRobloxBootstrapAPI; EfazRobloxBootstrapAPI = EfazRobloxBootstrapAPI()
+```
+
+### EfazRobloxBootstrapAPI.Request
+This is a class used for submitting data to the bootstrap in exchange for EfazRobloxBootstrapAPI.Response
+
+### EfazRobloxBootstrapAPI.Response
+This is a class used for returning data back in details such as success, code, response data, etc. Not all functions will return this class and will return the response data instantly.
+| Key | Description | Type | Example |
+| --- | --- | --- | --- |
+| success | If the command succeeded through the bootstrap | bool | `True` |
+| response | The response data the bootstrap returned | Any | `None` |
+| code | This is the response code that may indicate the error or not. | int | `1` |
+| timed_out | If the command timed-out after 5 seconds | bool | `False` |
+| command | The command used [This may not match with the function name] | str | `displayNotification` |
+
+### EfazRobloxBootstrapAPI.getPlatform(static=False)
+Get the current running platform name. It may return Windows, macOS or Linux for when static is disabled. If it enabled, it will return platform.system()
+```python 
+platform = EfazRobloxBootstrapAPI.getPlatform(static=False)
+if platform == "macOS":
+    print("User is running macOS!")
+elif platform == "Windows":
+    print("User is running Windows!")
+else:
+    print("Efaz's Roblox Bootstrap is not supported by the bootstrap. How?")
+```
+
+### EfazRobloxBootstrapAPI.getFastFlagConfiguration()
+Permission: getFastFlagConfiguration<br>
+Level: 1 [Yellow]<br>
+This gets the current user's FastFlagConfiguration data.
+
+> [!WARNING]
+> This will give the configuration uncensored without any filters and may trigger security.
+
+```python 
+fflag_configuration = EfazRobloxBootstrapAPI.getFastFlagConfiguration()
+print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
+```
+
+### EfazRobloxBootstrapAPI.setFastFlagConfiguration(configuration: dict, full: bool=False)
+Permission: setFastFlagConfiguration<br>
+Level: 2 [Orange]<br>
+This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+> [!WARNING]
+> This may trigger security which is why it's marked Orange for danger scale.
+
+```python 
+response = EfazRobloxBootstrapAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+```
+
+### EfazRobloxBootstrapAPI.saveFastFlagConfiguration(configuration: dict, full: bool=False)
+Permission: saveFastFlagConfiguration<br>
+Level: 2 [Orange]<br>
+This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+> [!WARNING]
+> This may trigger security which is why it's marked Orange for danger scale.
+
+```python 
+response = EfazRobloxBootstrapAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+```
+
+### EfazRobloxBootstrapAPI.displayNotification(title="Mod Script", message="A mod script message!")
+Permission: displayNotification<br>
+Level: 1 [Yellow]<br>
+This sends a notification through the bootstrap into the current user's computer depending on the OS.
+
+```python 
+response = EfazRobloxBootstrapAPI.displayNotification("Hi!", "Hello Mod Mode User!") # -> Response class
+```
+
+### EfazRobloxBootstrapAPI.generateModsManifest()
+Permission: generateModsManifest<br>
+Level: 0 [Normal]<br>
+Get information about all the user's installed mods!
+
+```python 
+mods = EfazRobloxBootstrapAPI.generateModsManifest() # -> 
+# [
+#     {
+#         "name": "My Very Own Mod!",
+#         "id": "Template",
+#         "version": "1.0.0",
+#         "mod_script": True,
+#         "mod_script_path": "/Applications/EfazRobloxBootstrap.app/Contents/Resources/Mods/Template/ModScript.py",
+#         "manifest_path": "/Applications/EfazRobloxBootstrap.app/Contents/Resources/Mods/Template/Manifest.py",
+#         "enabled": True,
+#         "permissions": ["onGameDisconnected", "sendBloxstrapRPC"],
+#         "python_modules": ["requests"]
+#     }
+# ]
+```
+
+### EfazRobloxBootstrapAPI.sendBloxstrapRPC(command: str="SetRichPresence", data: Union[EfazRobloxBootstrapAPI.BloxstrapRichPresence, dict, str]={}, disableWebhook=True)
+Permission: sendBloxstrapRPC<br>
+Level: 2 [Orange]<br>
+This changes the current Discord Presence if found using BloxstrapRPC. If disableWebhook is enabled, the Discord webhook notification is disabled. [Original Example from Bloxstrap in Roblox Lua](https://github.com/bloxstraplabs/bloxstrap/wiki/Integrating-Bloxstrap-functionality-into-your-game#function-setrichpresence)
+
+```python 
+response = EfazRobloxBootstrapAPI.sendBloxstrapRPC("SetRichPresence", {
+    "details": "Example details value",
+    "state": "Example state value",
+    "largeImage": {
+        "assetId": 10630555127,
+        "hoverText": "Example hover text"
+    },
+    "smallImage": {
+        "assetId": 13409122839,
+        "hoverText": "Example hover text"
+    }
+}) # -> Response class
+```
+
+### EfazRobloxBootstrapAPI.getRobloxLogFolderSize()
+Permission: getRobloxLogFolderSize<br>
+Level: 0 [Normal]<br>
+Get the current size of the Roblox Logs folder. Idk why would this be useful lol.
+
+```python 
+roblox_logs_size = EfazRobloxBootstrapAPI.getRobloxLogFolderSize() # -> "1 KB"
+```
+
+### EfazRobloxBootstrapAPI.getLatestRobloxVersion(channel="LIVE")
+Permission: getLatestRobloxVersion<br>
+Level: 0 [Normal]<br>
+This pings the Roblox servers to get what's the latest Roblox version in a channel.
+
+```python 
+latest_roblox_version = EfazRobloxBootstrapAPI.getLatestRobloxVersion() # -> 
+# {
+#     "success": True, 
+#     "client_version": "version-56269cdb46a44048", 
+#     "short_version": "6470717"
+# }
+```
+
+### EfazRobloxBootstrapAPI.getInstalledRobloxVersion()
+Permission: getInstalledRobloxVersion<br>
+Level: 1 [Yellow]<br>
+This gets the current Roblox version installed including the channel the user is connected to.
+
+```python 
+current_roblox_version = EfazRobloxBootstrapAPI.getInstalledRobloxVersion() # -> 
+# {
+#     "success": True, 
+#     "isClientVersion": True, 
+#     "version": "version-56269cdb46a44048", 
+#     "channel": "LIVE"
+# }
+```
+
+### EfazRobloxBootstrapAPI.getRobloxInstallFolder()
+Permission: getRobloxInstallationFolder<br>
+Level: 2 [Orange]<br>
+This gets where Roblox is installed at. This may change between versions or operating systems.
+
+```python 
+current_roblox_location = EfazRobloxBootstrapAPI.getRobloxInstallFolder() # -> "/Applications/Roblox.app/"
+```
+
+### EfazRobloxBootstrapAPI.getIfRobloxIsOpen(pid="")
+Permission: getIfRobloxIsOpen<br>
+Level: 1 [Yellow]<br>
+This gets if Roblox is currently open using the following PID provided if got or using the latest open Roblox window.
+
+```python 
+is_roblox_opened = EfazRobloxBootstrapAPI.getIfRobloxIsOpen() # -> True
+```
+
+### EfazRobloxBootstrapAPI.getLatestRobloxPid()
+Permission: getLatestRobloxPid<br>
+Level: 1 [Yellow]<br>
+Get the latest Roblox window PID opened
+
+```python 
+roblox_pid = EfazRobloxBootstrapAPI.getLatestRobloxPid() # -> "6969"
+```
+
+### EfazRobloxBootstrapAPI.getDebugMode()
+Get if the bootstrap is in Debug Mode
+
+```python 
+debug_mode = EfazRobloxBootstrapAPI.getDebugMode() # -> True
+```
+
+### EfazRobloxBootstrapAPI.getConfiguration(name="*")
+Get a configuration from name if existing.
+
+```python 
+all_configurations = EfazRobloxBootstrapAPI.getConfiguration("*") # -> {"existing": "Woah"}
+existing_configuration = EfazRobloxBootstrapAPI.getConfiguration("existing") # -> "Woah"
+non_existing_configuration = EfazRobloxBootstrapAPI.getConfiguration("non_existing") # -> None
+```
+
+### EfazRobloxBootstrapAPI.setConfiguration(name="*", data=None)
+Set a configuration in a name. Values must be usable in a JSON format. If the name is a "*", the data provided must be in a dictionary like `{"existing": "Woah"}` for example.
+
+```python 
+response = EfazRobloxBootstrapAPI.setConfiguration("existing", "Woah") # -> Response
+```
