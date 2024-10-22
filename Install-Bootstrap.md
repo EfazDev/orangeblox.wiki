@@ -1,6 +1,6 @@
 ## Requirements
-1. [Full ZIP file](https://github.com/EfazDev/roblox-bootstrap/archive/refs/heads/main.zip) => [#Download Latest Version](https://github.com/EfazDev/roblox-bootstrap/wiki/Install#download-latest-version)
-2. [Python 3.10+](https://www.python.org/downloads/) => [#Install Python](https://github.com/EfazDev/roblox-bootstrap/wiki/Install#install-python)
+1. [Full ZIP file](https://github.com/EfazDev/roblox-bootstrap/archive/refs/heads/main.zip) => [#Download Latest Version](https://github.com/EfazDev/roblox-bootstrap/wiki/Install-Bootstrap#download-latest-version)
+2. [Python 3.10+](https://www.python.org/downloads/) => [#Install Python](https://github.com/EfazDev/roblox-bootstrap/wiki/Install-Bootstrap#install-python)
 3. Python Modules: pip install pypresence pyobjc posix-ipc requests plyer (For Windows: pip install pypresence requests pywin32 plyer) [Automatically installed during setup]
 > [!NOTE]
 > Python 3.10 is not tested with the bootstrap, it may work though.
