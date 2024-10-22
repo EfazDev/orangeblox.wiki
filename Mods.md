@@ -266,7 +266,7 @@ debug_mode = EfazRobloxBootstrapAPI.getDebugMode() # -> True
 ```
 
 ### EfazRobloxBootstrapAPI.getConfiguration(name="*")
-Get a configuration from name if existing.
+Get all configurations from name "*" or one configuration from name if existing.
 
 ```python 
 all_configurations = EfazRobloxBootstrapAPI.getConfiguration("*") # -> {"existing": "Woah"}
