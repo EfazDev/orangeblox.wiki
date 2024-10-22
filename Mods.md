@@ -19,11 +19,37 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | Key | Description | Level |
 | --- | --- | --- |
 | onRobloxExit | Detect when Roblox closes | 0 [Normal] |
-| |  | 0 [Normal] |
-| |  | 0 [Normal] |
-| |  | 0 [Normal] |
-| |  | 0 [Normal] |
-| |  | 0 [Normal] |
+| onRobloxLog | Detect every Roblox event | 3 [Red] |
+| onRobloxAppStart | Detect when Roblox starts | 0 [Normal] |
+| onRobloxAppLoginFailed | Detect when Roblox logging in fails | 0 [Normal] |
+| onRobloxPassedUpdate | Detect when the Roblox client passes the update check | 0 [Normal] |
+| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | 1 [Yellow] |
+| onLoadedFFlags | Detect when Roblox has loaded FFlags | 0 [Normal] |
+| onHttpResponse | Detect when HttpResponses are ran | 2 [Orange] |
+| onOtherRobloxLog | Detect when an unknown Roblox log is found | 3 [Red] |
+| onRobloxCrash | Detect when Roblox crashes | 1 [Yellow] |
+| onRobloxChannel | Detect the current Roblox channel | 0 [Normal] |
+| onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | 1 [Yellow] |
+| onGameStart | Detect when game launching is starting including Job ID, Place ID and Roblox IP | 2 [Normal] |
+| onGameLoading | Detect when Roblox is loading any server | 1 [Normal] |
+| onGameLoadingNormal | Detect when Roblox is loading a public server [May bug] | 1 [Normal] |
+| onGameLoadingPrivate | Detect when Roblox is loading a private server | 2 [Normal] |
+| onGameLoadingReserved | Detect when Roblox is loading a reserved server | 2 [Normal] |
+| onGameLoadingParty | Detect when Roblox is loading a party [Not active] | 1 [Yellow] |
+| onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | 1 [Yellow] |
+| onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | 2 [Orange] |
+| onGameTeleport | Detect when Roblox is trying to teleport | 1 [Yellow] |
+| onGameTeleportFailed | Detect when teleporting fails | 1 [Yellow] |
+| onGameJoinInfo | Detect when Game Join Information is loaded | 2 [Orange] |
+| onGameJoined | Detect when Roblox loads a game fully | 0 [Normal] |
+| onGameLeaving | Detect when Roblox leaves a game fully | 0 [Normal] |
+| onGameDisconnected | Detect when the user disconnects from a game | 0 [Normal] |
+
+In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
+```python 
+def onGameJoined(data):
+    print("The user has joined a game!")
+```
 
 ### Auto-Detected Permissions
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
@@ -248,3 +274,5 @@ Set a configuration in a name. Values must be usable in a JSON format. If the na
 ```python 
 response = EfazRobloxBootstrapAPI.setConfiguration("existing", "Woah") # -> Response
 ```
+
+### 🍊 Page Wrote by @EfazDev 🍊
