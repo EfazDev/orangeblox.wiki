@@ -287,7 +287,7 @@ Get basic info about the bootstrap such as version of both API and bootstrap its
 ```python 
 response = EfazRobloxBootstrapAPI.about() # -> 
 # {
-#     "version": "1.3.0",
+#     "bootstrap_version": "1.3.0",
 #     "api_version": "1.3.0",
 # }
 ```
