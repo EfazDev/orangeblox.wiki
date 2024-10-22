@@ -24,3 +24,4 @@ Let's extract all files into a new folder! For macOS, you would just open the ZI
 
 ## Let's Install Now!
 Now, if you're now ready, you may run Install.py! Complete the installation process by answering the questions by typing `y` or `n`! Thank you for installing Efaz's Roblox Bootstrap!
+<img width="645" alt="image" src="https://github.com/user-attachments/assets/35181b12-c761-4da9-90b4-f99a627173f8">
