@@ -281,4 +281,15 @@ Set a configuration in a name. Values must be usable in a JSON format. If the na
 response = EfazRobloxBootstrapAPI.setConfiguration("existing", "Woah") # -> Response
 ```
 
+### EfazRobloxBootstrapAPI.about()
+Get basic info about the bootstrap such as version of both API and bootstrap itself!
+
+```python 
+response = EfazRobloxBootstrapAPI.about() # -> 
+# {
+#     "version": "1.3.0",
+#     "api_version": "1.3.0",
+# }
+```
+
 ### 🍊 Page Wrote by @EfazDev 🍊
