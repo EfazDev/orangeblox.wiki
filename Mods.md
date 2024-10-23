@@ -76,6 +76,9 @@ Some permissions may be auto-detected due to keep security and would always let 
 ### EfazRobloxBootstrapAPI
 The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the EfazRobloxBootstrap folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
 
+> [!IMPORTANT]
+> EfazRobloxBootstrapAPI is only supported on Efaz's Roblox Bootstrap v1.3.0 or above. Any other versions like v1.2.5 or below is unable to use this API.
+
 ```python 
 from EfazRobloxBootstrapAPI import EfazRobloxBootstrapAPI; EfazRobloxBootstrapAPI = EfazRobloxBootstrapAPI()
 ```
@@ -83,8 +86,15 @@ from EfazRobloxBootstrapAPI import EfazRobloxBootstrapAPI; EfazRobloxBootstrapAP
 ### EfazRobloxBootstrapAPI.Request
 This is a class used for submitting data to the bootstrap in exchange for EfazRobloxBootstrapAPI.Response
 
+> [!TIP]
+> Please use the functions provided and don't directly contact the bootstrap as it may cause issues with your script.
+
 ### EfazRobloxBootstrapAPI.Response
-This is a class used for returning data back in details such as success, code, response data, etc. Not all functions will return this class and will return the response data instantly.
+This is a class used for returning data back in details such as success, code, response data, etc. 
+
+> [!IMPORTANT]
+> Most functions will not return this class and will return the response key instead.
+
 | Key | Description | Type | Example |
 | --- | --- | --- | --- |
 | success | If the command succeeded through the bootstrap | bool | `True` |
@@ -110,8 +120,8 @@ Permission: getFastFlagConfiguration<br>
 Level: 1 [Warning]<br>
 This gets the current user's FastFlagConfiguration data.
 
-> [!WARNING]
-> This will give the configuration uncensored without any filters and may trigger security.
+> [!IMPORTANT]
+> This will give the configuration uncensored without any filters. Security checks may be created.
 
 ```python 
 fflag_configuration = EfazRobloxBootstrapAPI.getFastFlagConfiguration()
@@ -123,9 +133,6 @@ Permission: setFastFlagConfiguration<br>
 Level: 2 [Caution]<br>
 This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
-> [!WARNING]
-> This may trigger security which is why it's marked Caution in the danger scale.
-
 ```python 
 response = EfazRobloxBootstrapAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
 ```
@@ -136,7 +143,7 @@ Level: 2 [Caution]<br>
 This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!WARNING]
-> This may trigger security which is why it's marked Caution in the danger scale.
+> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed!
 
 ```python 
 response = EfazRobloxBootstrapAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
@@ -193,13 +200,14 @@ response = EfazRobloxBootstrapAPI.sendBloxstrapRPC("SetRichPresence", {
 }) # -> Response class
 ```
 
-### EfazRobloxBootstrapAPI.getRobloxLogFolderSize()
+### EfazRobloxBootstrapAPI.getRobloxLogFolderSize(static=False)
 Permission: getRobloxLogFolderSize<br>
 Level: 0 [Normal]<br>
 Get the current size of the Roblox Logs folder. Idk why would this be useful lol.
 
 ```python 
 roblox_logs_size = EfazRobloxBootstrapAPI.getRobloxLogFolderSize() # -> "1 KB"
+roblox_logs_size_static = EfazRobloxBootstrapAPI.getRobloxLogFolderSize(static=True) # -> 1000
 ```
 
 ### EfazRobloxBootstrapAPI.getLatestRobloxVersion(channel="LIVE")
