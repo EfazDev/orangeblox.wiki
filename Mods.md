@@ -203,7 +203,7 @@ response = EfazRobloxBootstrapAPI.sendBloxstrapRPC("SetRichPresence", {
 ### EfazRobloxBootstrapAPI.getRobloxLogFolderSize(static=False)
 Permission: getRobloxLogFolderSize<br>
 Level: 0 [Normal]<br>
-Get the current size of the Roblox Logs folder. Idk why would this be useful lol.
+Get the current size of the Roblox Logs folder. If static mode is enabled, it will return the size of the Logs folder in bytes. Idk why would this be useful lol.
 
 ```python 
 roblox_logs_size = EfazRobloxBootstrapAPI.getRobloxLogFolderSize() # -> "1 KB"
