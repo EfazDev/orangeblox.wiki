@@ -122,6 +122,7 @@ This gets the current user's FastFlagConfiguration data.
 
 > [!IMPORTANT]
 > The following keys below are not shown due to security:
+
 | Keys |
 | --- |
 | EFlagDiscordWebhookURL |
