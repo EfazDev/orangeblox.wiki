@@ -121,7 +121,10 @@ Level: 1 [Warning]<br>
 This gets the current user's FastFlagConfiguration data.
 
 > [!IMPORTANT]
-> This will give the configuration uncensored without any filters. Security checks may be created.
+> The following keys below are not shown due to security:
+| Keys |
+| --- |
+| EFlagDiscordWebhookURL |
 
 ```python 
 fflag_configuration = EfazRobloxBootstrapAPI.getFastFlagConfiguration()
@@ -143,7 +146,7 @@ Level: 2 [Caution]<br>
 This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!WARNING]
-> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed!
+> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
 
 ```python 
 response = EfazRobloxBootstrapAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
