@@ -45,7 +45,7 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | `dict - {"connected_address": "123.45.67.89", "connected_port": 1234, "connected_rcc_address": "10.23.45.6", "connected_rcc_port": 1234}` | 2 [Caution] |
 | onGameTeleport | Detect when Roblox is trying to teleport | `str - [FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl` | 1 [Warning] |
 | onGameTeleportFailed | Detect when teleporting fails | `str - raiseTeleportInitFailedEvent` | 1 [Warning] |
-| onGameJoinInfo | Detect when Game Join Information is loaded | `str - {"placeId": int, "jobId": str, "username": str, "userId": int, "displayName": str, "universeId": int, "isTeleport": bool, "followUserId": int}` | 2 [Caution] |
+| onGameJoinInfo | Detect when Game Join Information is loaded | `dict - {"placeId": int, "jobId": str, "username": str, "userId": int, "displayName": str, "universeId": int, "isTeleport": bool, "followUserId": int}` | 2 [Caution] |
 | onGameJoined | Detect when Roblox loads a game fully | `dict - {"ip": "127.0.0.1", "port": 443}` | 0 [Normal] |
 | onGameLeaving | Detect when Roblox leaves a game fully | `str - [FLog::SingleSurfaceApp] leaveUGCGameInternal` | 0 [Normal] |
 | onGameDisconnected | Detect when the user disconnects from a game | `dict - {"code": 0, "message": ".."}` | 0 [Normal] |
