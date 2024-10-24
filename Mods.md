@@ -28,7 +28,7 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onRobloxAppStart | Detect when Roblox starts | `str - [FLog::SingleSurfaceApp] initializeWithAppStarter` | 0 [Normal] |
 | onRobloxAppLoginFailed | Detect when Roblox logging in fails | `str - [FLog::Warning] WebLogin authentication is failed and App is quitting` | 0 [Normal] |
 | onRobloxPassedUpdate | Detect when the Roblox client passes the update check | `str - [FLog::UpdateController] Update check thread: updateRequired FALSE` | 0 [Normal] |
-| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | `dict - Data is unfiltered so validate "command" and "data"` | 1 [Warning] |
+| onBloxstrapSDK | Detect when BloxstrapRPC is triggered | `dict - {"command": "SetRichPresence", "data": ..} - Data is unfiltered so validate "command" and "data"` | 1 [Warning] |
 | onLoadedFFlags | Detect when Roblox has loaded FFlags | `str - [FLog::Output] LoadClientSettingsFromLocal` | 0 [Normal] |
 | onHttpResponse | Detect when HttpResponses are ran | `str/dict - ..}` | 2 [Caution] |
 | onOtherRobloxLog | Detect when an unknown Roblox log is found | `str - ..` | 3 [Danger] |
