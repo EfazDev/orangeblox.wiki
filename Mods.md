@@ -68,8 +68,8 @@ Some permissions may be auto-detected due to keep security and would always let 
 | editModScript | "ModScript.py" | 3 [Danger] |
 | importOtherModules | "importlib" | 2 [Caution] |
 | runOtherScripts | "subprocess" | 2 [Caution] |
-| notifications | "MacOSNotification" | 1 [Warning] |
 | configureModModes | "Mods" | 2 [Caution] |
+| notifications | "MacOSNotification" | 1 [Warning] |
 | configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
 | configureDeathSounds | "DeathSounds" | 1 [Warning] |
 | configureCursors | "Cursors" | 1 [Warning] |
