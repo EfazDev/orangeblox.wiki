@@ -66,6 +66,7 @@ Some permissions may be auto-detected due to keep security and would always let 
 | editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 3 [Danger] |
 | editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 3 [Danger] |
 | editModScript | "ModScript.py" | 3 [Danger] |
+| importOtherModules | "importlib" | 3 [Danger] |
 | notifications | "MacOSNotification" | 1 [Warning] |
 | configureModModes | "Mods" | 2 [Caution] |
 | configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
@@ -82,6 +83,30 @@ The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting o
 ```python 
 from EfazRobloxBootstrapAPI import EfazRobloxBootstrapAPI; EfazRobloxBootstrapAPI = EfazRobloxBootstrapAPI()
 ```
+
+### EfazRobloxBootstrapAPI.requestedFunctions
+This is a variable used for communicating with the bootstrap using getattr and setattr.
+
+```python 
+communicator = EfazRobloxBootstrapAPI.requestedFunctions # -> dict[EfazRobloxBootstrapAPI.Request]
+```
+
+### EfazRobloxBootstrapAPI.launchedFromBootstrap
+This is a boolean variable used to indicate if the module is launched from the bootstrap or not.
+
+```python 
+launched_from_bootstrap = EfazRobloxBootstrapAPI.launchedFromBootstrap # -> bool
+```
+
+### EfazRobloxBootstrapAPI.debugMode
+This is a boolean variable that is enabled if the user is on debug mode.
+
+```python 
+debug_mode = EfazRobloxBootstrapAPI.debugMode # -> bool
+```
+
+> [!IMPORTANT]
+> This variable is only available in EfazRobloxBootstrapAPI v1.3.6+
 
 ### EfazRobloxBootstrapAPI.Request
 This is a class used for submitting data to the bootstrap in exchange for EfazRobloxBootstrapAPI.Response
@@ -292,6 +317,46 @@ Set a configuration in a name. Values must be usable in a JSON format. If the na
 ```python 
 response = EfazRobloxBootstrapAPI.setConfiguration("existing", "Woah") # -> Response
 ```
+
+### EfazRobloxBootstrapAPI.printMainMessage(mes: str)
+Print a message on the python console using the bootstrap.
+
+```python 
+EfazRobloxBootstrapAPI.printMainMessage("Hello World!") # -> None
+```
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.3.6+
+
+### EfazRobloxBootstrapAPI.printSuccessMessage(mes: str)
+Print a green message on the python console using the bootstrap. [Indicates success]
+
+```python 
+EfazRobloxBootstrapAPI.printSuccessMessage("Woo!") # -> None
+```
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.3.6+
+
+### EfazRobloxBootstrapAPI.printErrorMessage(mes: str)
+Print a red message on the python console using the bootstrap. [Indicates error]
+
+```python 
+EfazRobloxBootstrapAPI.printErrorMessage("Uh oh!") # -> None
+```
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.3.6+
+
+### EfazRobloxBootstrapAPI.printYellowMessage(mes: str)
+Print a yellow message on the python console using the bootstrap. [Indicates warning]
+
+```python 
+EfazRobloxBootstrapAPI.printYellowMessage("Wait!") # -> None
+```
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.3.6+
 
 ### EfazRobloxBootstrapAPI.about()
 Get basic info about the bootstrap such as version of both API and bootstrap itself!
