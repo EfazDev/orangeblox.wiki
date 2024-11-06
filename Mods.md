@@ -77,16 +77,16 @@ Some permissions may be auto-detected due to keep security and would always let 
 
 ### Removed/Controlled Python Functions
 Some functions are taken controlled or removed by the bootstrap in order to ensure safety. Running these may cause errors such as unable to run NoneType
-| Function | Reason |
-| --- | --- |
-| print() | To filter messages through colors and the system. |
-| input() | To prevent pausing on the runtime. |
-| write() | To prevent writing to outside files that would harm the user. |
-| open() | To prevent writing to outside files that would harm the user. |
-| exec() | To prevent running code into the bootstrap's runtime. |
-| eval() | To prevent running code into the bootstrap's runtime. |
-| setattr() | To prevent issues with runtime. |
-| __import__() | To prevent use of modules needed from code import. |
+| Function | Reason | Status |
+| --- | --- | --- |
+| print() | To filter messages through colors and the system. | Controlled |
+| input() | To prevent pausing on the runtime. | Removed |
+| write() | To prevent writing to outside files that would harm the user. | Removed |
+| open() | To prevent writing to outside files that would harm the user. | Removed |
+| exec() | To prevent running code into the bootstrap's runtime. | Removed |
+| eval() | To prevent running code into the bootstrap's runtime. | Removed |
+| setattr() | To prevent issues with runtime. | Removed |
+| __import__() | To prevent use of modules needed from code import. | Removed |
 
 ### EfazRobloxBootstrapAPI
 The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the EfazRobloxBootstrap folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
