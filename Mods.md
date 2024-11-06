@@ -66,7 +66,8 @@ Some permissions may be auto-detected due to keep security and would always let 
 | editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 3 [Danger] |
 | editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 3 [Danger] |
 | editModScript | "ModScript.py" | 3 [Danger] |
-| importOtherModules | "importlib" | 3 [Danger] |
+| importOtherModules | "importlib" | 2 [Caution] |
+| runOtherScripts | "subprocess" | 2 [Caution] |
 | notifications | "MacOSNotification" | 1 [Warning] |
 | configureModModes | "Mods" | 2 [Caution] |
 | configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
