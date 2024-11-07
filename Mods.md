@@ -95,7 +95,7 @@ The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting o
 > EfazRobloxBootstrapAPI is only supported on Efaz's Roblox Bootstrap v1.3.0 or above. Any other versions like v1.2.5 or below is unable to use this API.
 
 ```python 
-from EfazRobloxBootstrapAPI import EfazRobloxBootstrapAPI; EfazRobloxBootstrapAPI = EfazRobloxBootstrapAPI()
+import EfazRobloxBootstrapAPI as ERBAPI; EfazRobloxBootstrapAPI = ERBAPI.EfazRobloxBootstrapAPI()
 ```
 
 ### EfazRobloxBootstrapAPI.requestedFunctions
