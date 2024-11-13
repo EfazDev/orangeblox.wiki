@@ -13,7 +13,7 @@ Manifest.json is a JSON file used for data that can be determined by the bootstr
 | mod_script_supports | This defines the Efaz's Roblox Bootstrap version that the mod script supports. [Only available in v1.3.9+] | str | `"1.3.0"` |
 
 ## Content/ExtraContent Mods
-If the user has enabled the mod through Mods Manager, the system will add/overwrite contents from inside the Mod directory (excluding ModScript.py, Manifest.json and Configuration) to /Applications/Roblox/Contents/Resources/ for macOS or C:\Users\???\AppData\Local\Roblox\Versions\version-???\ for Windows.
+If the user has enabled the mod through Mods Manager, the system will add/overwrite contents from inside the Mod directory (excluding ModScript.py, Manifest.json and Configuration) to /Applications/Roblox/Contents/Resources/ for macOS or C:\Users\\???\AppData\Local\Roblox\Versions\version-???\ for Windows.
 
 ```/Applications/EfazRobloxBootstrap.app/Contents/Resources/Mods/Template/contents/a.png -> /Applications/Roblox/Contents/Resources/contents/a.png```
 
