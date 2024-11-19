@@ -102,12 +102,12 @@ import EfazRobloxBootstrapAPI as ERBAPI; EfazRobloxBootstrapAPI = ERBAPI.EfazRob
 ### EfazRobloxBootstrapAPI.requestedFunctions
 This is a variable used for communicating with the bootstrap using getattr and setattr.
 
-> [!IMPORTANT]
-> This variable was moved to head in v1.4.1+ for security purposes and now returns an empty array that is not usable for communicating. 
-
 ```python 
 communicator = EfazRobloxBootstrapAPI.requestedFunctions # -> dict[EfazRobloxBootstrapAPI.Request]
 ```
+
+> [!IMPORTANT]
+> This variable was moved to head in v1.4.1+ for security purposes and now returns an empty array that is not usable for communicating. 
 
 ### EfazRobloxBootstrapAPI.launchedFromBootstrap
 This is a boolean variable used to indicate if the module is launched from the bootstrap or not.
