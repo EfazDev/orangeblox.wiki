@@ -146,6 +146,9 @@ This is a class used for returning data back in details such as success, code, r
 | timed_out | If the command timed-out after 5 seconds | bool | `False` |
 | command | The command used [This may not match with the function name] | str | `displayNotification` |
 
+### EfazRobloxBootstrapAPI.BloxstrapRichPresence
+This is a class used for generating data in a BloxstrapRPC compatible format (aka JSON string)
+
 ### EfazRobloxBootstrapAPI.getPlatform(static=False)
 Get the current running platform name. It may return Windows, macOS or Linux for when static is disabled. If it enabled, it will return platform.system()
 ```python 
