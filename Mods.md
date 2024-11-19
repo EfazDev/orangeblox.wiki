@@ -102,6 +102,9 @@ import EfazRobloxBootstrapAPI as ERBAPI; EfazRobloxBootstrapAPI = ERBAPI.EfazRob
 ### EfazRobloxBootstrapAPI.requestedFunctions
 This is a variable used for communicating with the bootstrap using getattr and setattr.
 
+> [!IMPORTANT]
+> This variable was moved to head in v1.4.1+ for security purposes and now returns an empty array that is not usable for communicating. 
+
 ```python 
 communicator = EfazRobloxBootstrapAPI.requestedFunctions # -> dict[EfazRobloxBootstrapAPI.Request]
 ```
@@ -126,14 +129,14 @@ debug_mode = EfazRobloxBootstrapAPI.debugMode # -> bool
 ### EfazRobloxBootstrapAPI.Request
 This is a class used for submitting data to the bootstrap in exchange for EfazRobloxBootstrapAPI.Response
 
-> [!TIP]
-> Please use the functions provided and don't directly contact the bootstrap as it may cause issues with your script.
+> [!IMPORTANT]
+> This class was moved to head in v1.4.1+ for security purposes and now returns an empty class that is not usable for communicating. 
 
 ### EfazRobloxBootstrapAPI.Response
 This is a class used for returning data back in details such as success, code, response data, etc. 
 
 > [!IMPORTANT]
-> Most functions will not return this class and will return the response key instead.
+> This class was moved to head in v1.4.1+ for security purposes and now returns an empty class that is not usable for communicating. Additionally, most functions will not return this class and will return the response value instead.
 
 | Key | Description | Type | Example |
 | --- | --- | --- | --- |
