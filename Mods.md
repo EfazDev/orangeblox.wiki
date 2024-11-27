@@ -87,7 +87,7 @@ Some functions are taken controlled or removed by the bootstrap in order to ensu
 | exec() | To prevent running code into the bootstrap's runtime. | Removed | Removed |
 | eval() | To prevent running code into the bootstrap's runtime. | Removed | Removed |
 | setattr() | To prevent issues with runtime. | Removed | Empty |
-| __import__() | To prevent use of modules needed from code import. | Removed | Empty |
+| `__import__()` | To prevent use of modules needed from code import. | Removed | Empty |
 
 ### EfazRobloxBootstrapAPI
 The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the EfazRobloxBootstrap folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
