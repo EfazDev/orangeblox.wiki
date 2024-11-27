@@ -78,7 +78,7 @@ Some permissions may be auto-detected due to keep security and would always let 
 
 ### Removed/Controlled Python Functions
 Some functions are taken controlled or removed by the bootstrap in order to ensure safety. Running these may cause errors such as unable to run NoneType
-| Function | Reason | Status | Status (in v1.4.1) |
+| Function | Reason | Status | Status (in v1.4.1+) |
 | --- | --- | --- | --- |
 | print() | To filter messages through colors and the system. | Controlled | Controlled |
 | input() | To prevent pausing on the runtime. | Removed | Voided with "" |
