@@ -83,7 +83,7 @@ Some functions are taken controlled or removed by the bootstrap in order to ensu
 | print() | To filter messages through colors and the system. | Controlled | Controlled |
 | input() | To prevent pausing on the runtime. | Removed | Voided with "" |
 | write() | To prevent writing to outside files that would harm the user. | Removed | Empty |
-| open() | To prevent writing to outside files that would harm the user. | Removed | Yields Configuration File |
+| open() | To prevent writing to outside files that would harm the user. | Removed | Yields Full Extension Configuration |
 | exec() | To prevent running code into the bootstrap's runtime. | Removed | Removed |
 | eval() | To prevent running code into the bootstrap's runtime. | Removed | Removed |
 | setattr() | To prevent issues with runtime. | Removed | Empty |
