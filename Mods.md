@@ -369,15 +369,25 @@ EfazRobloxBootstrapAPI.printErrorMessage("Uh oh!") # -> None
 > [!IMPORTANT]
 > This function is only available in EfazRobloxBootstrapAPI v1.3.6+
 
-### EfazRobloxBootstrapAPI.printYellowMessage(mes: str)
-Print a yellow message on the python console using the bootstrap. [Indicates warning]
+### EfazRobloxBootstrapAPI.printDebugMessage(mes: str)
+Print a yellow message on the python console using the bootstrap IF debug mode is enabled. [Indicates warning]
 
 ```python 
-EfazRobloxBootstrapAPI.printYellowMessage("Wait!") # -> None
+EfazRobloxBootstrapAPI.printDebugMessage("Wait!") # -> None
 ```
 
 > [!IMPORTANT]
-> This function is only available in EfazRobloxBootstrapAPI v1.3.6+
+> This function is only available in EfazRobloxBootstrapAPI v1.4.0+
+
+### EfazRobloxBootstrapAPI.printWarnMessage(mes: str)
+Print a yellow message on the python console using the bootstrap. [Indicates warning]
+
+```python 
+EfazRobloxBootstrapAPI.printWarnMessage("Wait!") # -> None
+```
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.4.0+. For v1.3.6 Users, use EfazRobloxBootstrapAPI.printYellowMessage(mes: str)
 
 ### EfazRobloxBootstrapAPI.about()
 Get basic info about the bootstrap such as version of both API and bootstrap itself!
