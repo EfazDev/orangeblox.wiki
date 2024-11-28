@@ -38,11 +38,13 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onRobloxCrash | Detect when Roblox crashes | `str - RBXCRASH:` | 1 [Warning] |
 | onRobloxChannel | Detect the current Roblox channel | `dict - {"channel": "LIVE"}` | 0 [Normal] |
 | onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | `str - Roblox::terminateWaiter` | 1 [Warning] |
+| onRobloxSharedLogLaunch | Detect when Roblox was closed by the module due to a shared launch | `str - "[FLog::RobloxStarter] RobloxStarter destroyed"` | 2 [Caution] |
+| onRobloxLauncherDestroyed | Detect when the Roblox Launcher is destroyed | `str - "[FLog::RobloxStarter] RobloxStarter destroyed"` | 0 [Normal] |
 | onGameStart | Detect when game launching is starting including Job ID, Place ID and Roblox IP | `dict - {"jobId": "00000000-0000-0000-0000-000000000000", "placeId": 0, "ip": "123.45.67.89"}` | 2 [Normal] |
-| onGameLoading | Detect when Roblox is loading any server | `str - [FLog::SingleSurfaceApp] launchUGCGameInternal` | 1 [Normal] |
-| onGameLoadingNormal | Detect when Roblox is loading a public server [May bug] | `dict - {"url": "..", "data": ..}` | 1 [Normal] |
-| onGameLoadingPrivate | Detect when Roblox is loading a private server | `dict - {"url": "..", "data": ..}` | 2 [Normal] |
-| onGameLoadingReserved | Detect when Roblox is loading a reserved server | `dict - {"url": "..", "data": ..}` | 2 [Normal] |
+| onGameLoading | Detect when Roblox is loading any server | `str - [FLog::SingleSurfaceApp] launchUGCGameInternal` | 1 [Warning] |
+| onGameLoadingNormal | Detect when Roblox is loading a public server [May bug] | `dict - {"url": "..", "data": ..}` | 1 [Warning] |
+| onGameLoadingPrivate | Detect when Roblox is loading a private server | `dict - {"url": "..", "data": ..}` | 2 [Caution] |
+| onGameLoadingReserved | Detect when Roblox is loading a reserved server | `dict - {"url": "..", "data": ..}` | 2 [Caution] |
 | onGameLoadingParty | Detect when Roblox is loading a party [Not active] | `dict - {"url": "..", "data": ..}` | 1 [Warning] |
 | onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | `dict - {"device_name": "Microphone", "device_uuid": "00000000-0000-0000-0000-000000000000", "device_index": 0, "connection_divisons": "1/2/3/4"}` | 1 [Warning] |
 | onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | `dict - {"connected_address": "123.45.67.89", "connected_port": 1234, "connected_rcc_address": "10.23.45.6", "connected_rcc_port": 1234}` | 2 [Caution] |
