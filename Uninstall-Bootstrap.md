@@ -5,11 +5,13 @@ In order to uninstall Efaz's Roblox Bootstrap, you will need to find Uninstall.p
 Once you have found Uninstall.py, run it using Python from Command Prompt for Windows or Terminal for macOS. Once you have said "y," the uninstallation process has began and Efaz's Roblox Bootstrap has been now began uninstalling! You will also be reinstalling Roblox in order to remove modifications that were made by the bootstrap.
 
 ## Finished!
-Once the uninstallation process has finished, you're now done! If you want to verify that the process is fully finished. Try going to these paths with either Finder (macOS):
-/Applications/EfazRobloxBootstrap.app/
-/Applications/Play Roblox.app/
+Once the uninstallation process has finished, you're now done! If you want to verify that the process is fully finished, try going to these paths.<br>
 
-or File Explorer (Windows):
-%LOCALAPPDATA%\EfazRobloxBootstrap\
+Finder (macOS):<br>
+`/Applications/EfazRobloxBootstrap.app/`<br>
+`/Applications/Play Roblox.app/`
+
+File Explorer (Windows):<br>
+`%LOCALAPPDATA%\EfazRobloxBootstrap\`
 
 <img width="1023" alt="image" src="https://github.com/user-attachments/assets/137abd19-20a9-4677-bb35-4d9bedb9869e">
