@@ -82,16 +82,16 @@ Some permissions may be auto-detected due to keep security and would always let 
 
 ### Removed/Controlled Python Functions
 Some functions are taken controlled or removed by the bootstrap in order to ensure safety. Running these may cause errors such as unable to run NoneType
-| Function | Reason | Status (< v1.4.1) | Status (in v1.4.3+) |
-| --- | --- | --- | --- |
-| print() | To filter messages through colors and the system. | Controlled | Controlled |
-| input() | To prevent pausing on the runtime. | Removed | Voided with "" |
-| write() | To prevent writing to outside files that would harm the user. | Removed | Empty |
-| open() | To prevent writing to outside files that would harm the user. | Removed | Grant using "grantFileEditing" permission. Otherwise, it'll yield the Full Extension Configuration |
-| exec() | To prevent running code into the bootstrap's runtime. | Removed | Removed |
-| eval() | To prevent running code into the bootstrap's runtime. | Removed | Removed |
-| setattr() | To prevent issues with runtime. | Removed | Empty |
-| `__import__()` | To prevent use of modules needed from code import. | Removed | Empty |
+| Function | Reason | Status (1.3.0 - 1.4.0) | Status (1.4.1 - 1.4.2) | Status (1.4.3+) |
+| --- | --- | --- | --- | --- |
+| print() | To filter messages through colors and the system. | Adds [MOD SCRIPT]: to the message | Adds [MOD SCRIPT]: to the message | Adds [MOD SCRIPT]: to the message |
+| input() | To prevent pausing on the runtime. | Removed | Voided with "" | Voided with "" |
+| write() | To prevent writing to outside files that would harm the user. | Removed | Empty | Empty |
+| open() | To prevent writing to outside files that would harm the user. | Removed | Yields the Full Extension Configuration | Grant fully using the "grantFileEditing" permission. Otherwise, it'll yield the Full Extension Configuration |
+| exec() | To prevent running code into the bootstrap's runtime. | Removed | Removed | Removed |
+| eval() | To prevent running code into the bootstrap's runtime. | Removed | Removed | Removed |
+| setattr() | To prevent issues with runtime. | Removed | Empty | Empty |
+| `__import__()` | To prevent use of modules needed from code import. | Removed | Empty | Empty |
 
 ### EfazRobloxBootstrapAPI
 The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the EfazRobloxBootstrap folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
