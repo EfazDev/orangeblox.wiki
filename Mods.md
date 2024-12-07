@@ -66,35 +66,36 @@ def onGameJoined(data):
 ```
 
 ### Standard Permissions
+These permissions are for allowing requirements from the bootstrap while letting the user know about set permission. Here's an another list of permissions that could be used:
 | Key | Description | Level |
 | --- | --- | --- |
-| fastFlagConfiguration | Edit or view your bootstrap configuration file | 3 [Danger] |
-| editMainExecutable | Edit the main bootstrap executable | 3 [Danger] |
-| editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable | 3 [Danger] |
-| editEfazRobloxBootstrapAPIExecutable | Edit the EfazRobloxBootstrapAPI executable | 3 [Danger] |
-| editModScript | Edit ModScript.py executable | 3 [Danger] |
-| notifications | Configure or send notifications through Bootstrap | 1 [Warning] |
-| configureModModes | Configure your mod modes | 2 [Caution] |
-| configureRobloxBranding | Configure your Roblox client's branding | 1 [Warning] |
-| importOtherModules | Import outside modules from source | 2 [Caution] |
-| runOtherScripts | Run other scripts or commands | 2 [Caution] |
-| configureDeathSounds | Configure your death sounds | 1 [Warning] |
-| configureCursors | Configure your cursors | 1 [Warning] |
-| configureAvatarMaps | Configure your avatar maps | 1 [Warning] |
-| generateModsManifest | Get information about all your installed mods | 0 [Normal] |
-| displayNotification | Send notifications through the bootstrap | 1 [Warning] |
-| getRobloxLogFolderSize | Get current size of the Roblox Logs folder | 0 [Normal] |
-| grantFileEditing | Grant permissions to read/edit other files | 3 [Danger] |
-| allowAccessingPythonFiles | Allow access to other Python files | 2 [Caution] |
-| sendBloxstrapRPC | Send requests through Bloxstrap RPC | 2 [Caution] |
-| getLatestRobloxVersion | Get the latest Roblox version | 0 [Normal] |
-| getInstalledRobloxVersion | Get the currently installed Roblox version | 1 [Warning] |
-| getRobloxInstallationFolder | Get the Roblox installation folder | 2 [Caution] |
-| getIfRobloxIsOpen | Get if the Roblox client is open | 1 [Warning] |
-| getFastFlagConfiguration | View your bootstrap configuration file | 1 [Warning] |
-| setFastFlagConfiguration | Set your bootstrap configuration within executable | 2 [Caution] |
-| saveFastFlagConfiguration | Edit and save your bootstrap configuration file | 2 [Caution] |
-| getLatestRobloxPid | Get the current latest Roblox window's PID | 1 [Warning] |
+| fastFlagConfiguration | Edit or view your bootstrap configuration file [Automated] | 3 [Danger] |
+| editMainExecutable | Edit the main bootstrap executable [Automated] | 3 [Danger] |
+| editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable [Automated] | 3 [Danger] |
+| editEfazRobloxBootstrapAPIExecutable | Edit the EfazRobloxBootstrapAPI executable [Automated] | 3 [Danger] |
+| editModScript | Edit ModScript.py executable [Automated] | 3 [Danger] |
+| notifications | Configure or send notifications through Bootstrap [Automated] | 1 [Warning] |
+| configureModModes | Configure your mod modes [Automated] | 2 [Caution] |
+| configureRobloxBranding | Configure your Roblox client's branding [Automated] | 1 [Warning] |
+| importOtherModules | Import outside modules from source [Automated] | 2 [Caution] |
+| runOtherScripts | Run other scripts or commands [Automated] | 2 [Caution] |
+| configureDeathSounds | Configure your death sounds [Automated] | 1 [Warning] |
+| configureCursors | Configure your cursors [Automated] | 1 [Warning] |
+| configureAvatarMaps | Configure your avatar maps [Automated] | 1 [Warning] |
+| generateModsManifest | Get information about all your installed mods [Available in v1.3.0+] | 0 [Normal] |
+| displayNotification | Send notifications through the bootstrap [Available in v1.3.0+] | 1 [Warning] |
+| getRobloxLogFolderSize | Get current size of the Roblox Logs folder [Available in v1.3.0+] | 0 [Normal] |
+| grantFileEditing | Grant permissions to read/edit other files [Available in v1.4.3+] | 3 [Danger] |
+| allowAccessingPythonFiles | Allow access to other Python files [Available in v1.4.5+] | 2 [Caution] |
+| sendBloxstrapRPC | Send requests through Bloxstrap RPC [Available in v1.3.0+] | 2 [Caution] |
+| getLatestRobloxVersion | Get the latest Roblox version [Available in v1.3.0+] | 0 [Normal] |
+| getInstalledRobloxVersion | Get the currently installed Roblox version [Available in v1.3.0+] | 1 [Warning] |
+| getRobloxInstallationFolder | Get the Roblox installation folder [Available in v1.3.0+] | 2 [Caution] |
+| getIfRobloxIsOpen | Get if the Roblox client is open [Available in v1.3.0+] | 1 [Warning] |
+| getFastFlagConfiguration | View your bootstrap configuration file [Available in v1.3.0+] | 1 [Warning] |
+| setFastFlagConfiguration | Set your bootstrap configuration within executable [Available in v1.3.0+] | 2 [Caution] |
+| saveFastFlagConfiguration | Edit and save your bootstrap configuration file [Available in v1.3.0+] | 2 [Caution] |
+| getLatestRobloxPid | Get the current latest Roblox window's PID [Available in v1.3.0+] | 1 [Warning] |
 
 ### Auto-Detected Permissions
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
