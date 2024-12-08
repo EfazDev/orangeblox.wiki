@@ -142,7 +142,7 @@ Some functions are taken controlled or removed by the bootstrap in order to ensu
 The EfazRobloxBootstrapAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "EfazRobloxBootstrapAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the EfazRobloxBootstrap folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
 
 > [!IMPORTANT]
-> EfazRobloxBootstrapAPI is only supported on Efaz's Roblox Bootstrap v1.3.0 or above. Any other versions like v1.2.5 and below is unable to use this API.
+> EfazRobloxBootstrapAPI is only supported on Efaz's Roblox Bootstrap v1.3.0 or above. Any other versions like v1.2.5 and below are unable to use this API.
 
 ```python 
 import EfazRobloxBootstrapAPI as ERBAPI; EfazRobloxBootstrapAPI = ERBAPI.EfazRobloxBootstrapAPI()
