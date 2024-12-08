@@ -57,6 +57,11 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameJoined | Detect when Roblox loads a game fully | `dict - {"ip": "127.0.0.1", "port": 443}` | 0 [Normal] |
 | onGameLeaving | Detect when Roblox leaves a game fully | `str - [FLog::SingleSurfaceApp] leaveUGCGameInternal` | 0 [Normal] |
 | onGameDisconnected | Detect when the user disconnects from a game | `dict - {"code": 0, "message": ".."}` | 0 [Normal] |
+| onRobloxVoiceChatMute | | `` | 0 [Normal] |
+| onRobloxVoiceChatMute | | `` | 0 [Normal] |
+| onRobloxVoiceChatMute | | `` | 0 [Normal] |
+| onRobloxVoiceChatMute | | `` | 0 [Normal] |
+
 
 If it says ".." for the data providing, it means it would be too long but gives point out anyway.
 In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
