@@ -30,14 +30,14 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | Key | Description | Providing Data | Level |
 | --- | --- | --- | --- |
 | onRobloxExit | Detect when Roblox closes | `str - ..` | 0 [Normal] |
-| onRobloxLog | Detect every Roblox event | `dict - {"eventName": "onRobloxAppStart", "data": "..", "isLine": True}` | 3 [Danger] |
+| onRobloxLog | Detect every Roblox event | `dict - {"eventName": "onRobloxAppStart", "data": "..", "isLine": True}` | 3 [Dangerous] |
 | onRobloxAppStart | Detect when Roblox starts | `str - [FLog::SingleSurfaceApp] initializeWithAppStarter` | 0 [Normal] |
 | onRobloxAppLoginFailed | Detect when Roblox logging in fails | `str - [FLog::Warning] WebLogin authentication is failed and App is quitting` | 0 [Normal] |
 | onRobloxPassedUpdate | Detect when the Roblox client passes the update check | `str - [FLog::UpdateController] Update check thread: updateRequired FALSE` | 0 [Normal] |
 | onBloxstrapSDK | Detect when BloxstrapRPC is triggered | `dict - {"command": "SetRichPresence", "data": ..} - Data is unfiltered so validate "command" and "data"` | 1 [Warning] |
 | onLoadedFFlags | Detect when Roblox has loaded FFlags | `str - [FLog::Output] LoadClientSettingsFromLocal` | 0 [Normal] |
 | onHttpResponse | Detect when HttpResponses are ran | `str/dict - ..}` | 2 [Caution] |
-| onOtherRobloxLog | Detect when an unknown Roblox log is found | `str - ..` | 3 [Danger] |
+| onOtherRobloxLog | Detect when an unknown Roblox log is found | `str - ..` | 3 [Dangerous] |
 | onRobloxCrash | Detect when Roblox crashes | `str - RBXCRASH:` | 1 [Warning] |
 | onRobloxChannel | Detect the current Roblox channel | `dict - {"channel": "LIVE"}` | 0 [Normal] |
 | onRobloxTerminateInstance | Detect when Roblox is trying to terminate all open Roblox windows | `str - Roblox::terminateWaiter` | 1 [Warning] |
@@ -69,11 +69,11 @@ def onGameJoined(data):
 These permissions are for allowing requirements from the bootstrap while letting the user know about set permission. Here's an another list of permissions that could be used:
 | Key | Description | Level |
 | --- | --- | --- |
-| fastFlagConfiguration | Edit or view your bootstrap configuration file [Automated] | 3 [Danger] |
-| editMainExecutable | Edit the main bootstrap executable [Automated] | 3 [Danger] |
-| editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable [Automated] | 3 [Danger] |
-| editEfazRobloxBootstrapAPIExecutable | Edit the EfazRobloxBootstrapAPI executable [Automated] | 3 [Danger] |
-| editModScript | Edit ModScript.py executable [Automated] | 3 [Danger] |
+| fastFlagConfiguration | Edit or view your bootstrap configuration file [Automated] | 3 [Dangerous] |
+| editMainExecutable | Edit the main bootstrap executable [Automated] | 4 [Extreme] |
+| editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable [Automated] | 4 [Extreme] |
+| editEfazRobloxBootstrapAPIExecutable | Edit the EfazRobloxBootstrapAPI executable [Automated] | 4 [Extreme] |
+| editModScript | Edit ModScript.py executable [Automated] | 4 [Extreme] |
 | notifications | Configure or send notifications through Bootstrap [Automated] | 1 [Warning] |
 | configureModModes | Configure your mod modes [Automated] | 2 [Caution] |
 | configureRobloxBranding | Configure your Roblox client's branding [Automated] | 1 [Warning] |
@@ -85,7 +85,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | generateModsManifest | Get information about all your installed mods [Available in v1.3.0+] | 0 [Normal] |
 | displayNotification | Send notifications through the bootstrap [Available in v1.3.0+] | 1 [Warning] |
 | getRobloxLogFolderSize | Get current size of the Roblox Logs folder [Available in v1.3.0+] | 0 [Normal] |
-| grantFileEditing | Grant permissions to read/edit other files [Available in v1.4.3+] | 3 [Danger] |
+| grantFileEditing | Grant permissions to read/edit other files [Available in v1.4.3+] | 3 [Dangerous] |
 | allowAccessingPythonFiles | Allow access to other Python files [Available in v1.4.5+] | 2 [Caution] |
 | sendBloxstrapRPC | Send requests through Bloxstrap RPC [Available in v1.3.0+] | 2 [Caution] |
 | getLatestRobloxVersion | Get the latest Roblox version [Available in v1.3.0+] | 0 [Normal] |
@@ -101,11 +101,11 @@ These permissions are for allowing requirements from the bootstrap while letting
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
 | Key | Detection | Level |
 | --- | --- | --- |
-| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Danger] |
-| editMainExecutable | "Main.py" | 3 [Danger] |
-| editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 3 [Danger] |
-| editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 3 [Danger] |
-| editModScript | "ModScript.py" | 3 [Danger] |
+| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Dangerous] |
+| editMainExecutable | "Main.py" | 4 [Extreme] |
+| editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 4 [Extreme] |
+| editEfazRobloxBootstrapAPIExecutable | "EfazRobloxBootstrapAPI.py" | 4 [Extreme] |
+| editModScript | "ModScript.py" | 4 [Extreme] |
 | importOtherModules | "importlib" | 2 [Caution] |
 | runOtherScripts | "subprocess" | 2 [Caution] |
 | configureModModes | "Mods" | 2 [Caution] |
