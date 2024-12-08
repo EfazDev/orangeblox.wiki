@@ -103,6 +103,9 @@ These permissions are for allowing requirements from the bootstrap while letting
 | saveFastFlagConfiguration | Edit and save your bootstrap configuration file [Available in v1.3.0+] | 2 [Caution] |
 | getLatestRobloxPid | Get the current latest Roblox window's PID [Available in v1.3.0+] | 1 [Warning] |
 | getOpenedRobloxPids | Get all the currently opened Roblox PIDs [Available in v1.4.5+] | 1 [Warning] |
+| changeRobloxWindowSizeAndPosition | Change the Roblox Window Size and Position [Available in v1.4.6+] | 2 [Caution] |
+| focusRobloxWindow | Focus the Roblox Window to the top window [Available in v1.4.6+] | 2 [Caution] |
+| setRobloxWindowTitle | Set the Roblox Window Title [Windows Only] [Available in v1.4.6+] | 1 [Warning] |
 
 ### Auto-Detected Permissions
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
@@ -372,6 +375,42 @@ Get all the currently opened Roblox PIDs
 
 ```python 
 roblox_pids = EfazRobloxBootstrapAPI.getOpenedRobloxPids() # -> ["6969", "1234"]
+```
+
+### EfazRobloxBootstrapAPI.changeRobloxWindowSizeAndPosition(size_x: int, size_y: int, position_x: int, position_y: int)
+Permission: changeRobloxWindowSizeAndPosition<br>
+Level: 2 [Caution]<br>
+Change the Roblox Window Size and Position
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.4.6+
+
+```python 
+response = EfazRobloxBootstrapAPI.changeRobloxWindowSizeAndPosition(400, 300, 0, 0) # -> Response
+```
+
+### EfazRobloxBootstrapAPI.setRobloxWindowTitle(title: str)
+Permission: setRobloxWindowTitle<br>
+Level: 1 [Warning]<br>
+Set the Roblox Window Title [Windows Only]
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.4.6+
+
+```python 
+response = EfazRobloxBootstrapAPI.setRobloxWindowTitle("Roblox - Playing GUESTY") # -> Response
+```
+
+### EfazRobloxBootstrapAPI.focusRobloxWindow()
+Permission: focusRobloxWindow<br>
+Level: 2 [Caution]<br>
+Focus the Roblox Window to the top window
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.4.6+
+
+```python 
+response = EfazRobloxBootstrapAPI.focusRobloxWindow() # -> Response
 ```
 
 ### EfazRobloxBootstrapAPI.getDebugMode()
