@@ -102,6 +102,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | setFastFlagConfiguration | Set your bootstrap configuration within executable [Available in v1.3.0+] | 2 [Caution] |
 | saveFastFlagConfiguration | Edit and save your bootstrap configuration file [Available in v1.3.0+] | 2 [Caution] |
 | getLatestRobloxPid | Get the current latest Roblox window's PID [Available in v1.3.0+] | 1 [Warning] |
+| getOpenedRobloxPids | Get all the currently opened Roblox PIDs [Available in v1.4.5+] | 1 [Warning] |
 
 ### Auto-Detected Permissions
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
@@ -359,6 +360,18 @@ Get the latest Roblox window PID opened
 
 ```python 
 roblox_pid = EfazRobloxBootstrapAPI.getLatestRobloxPid() # -> "6969"
+```
+
+### EfazRobloxBootstrapAPI.getOpenedRobloxPids()
+Permission: getOpenedRobloxPids<br>
+Level: 1 [Warning]<br>
+Get all the currently opened Roblox PIDs
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.4.5+
+
+```python 
+roblox_pids = EfazRobloxBootstrapAPI.getOpenedRobloxPids() # -> ["6969", "1234"]
 ```
 
 ### EfazRobloxBootstrapAPI.getDebugMode()
