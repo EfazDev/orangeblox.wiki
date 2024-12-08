@@ -49,6 +49,12 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameLoadingPrivate | Detect when Roblox is loading a private server | `dict - {"url": "..", "data": ..}` | 2 [Caution] |
 | onGameLoadingReserved | Detect when Roblox is loading a reserved server | `dict - {"url": "..", "data": ..}` | 2 [Caution] |
 | onGameLoadingParty | Detect when Roblox is loading a party [Not active] | `dict - {"url": "..", "data": ..}` | 1 [Warning] |
+| onRobloxVoiceChatMute | Detect when you mute your microphone during your Roblox Voice Chat | `str - RobloxAudioDevice::SetMicrophoneMute true` | 1 [Warning] |
+| onRobloxVoiceChatUnmute | Detect when you unmute your microphone during your Roblox Voice Chat | `str - RobloxAudioDevice::SetMicrophoneMute false` | 1 [Warning] |
+| onRobloxVoiceChatStart | Detect when Voice Chats on the client start | `str - VoiceChatSession::publishStart - JoinProfiling` | 1 [Warning] |
+| onRobloxVoiceChatLeft | Detect when Voice Chats on the client end | `str - VoiceChatSession::leave` | 1 [Warning] |
+| onRobloxAudioDeviceStartRecording | Allow detecting when a game audio device starts recording. | `str - RobloxAudioDevice::StartRecording` | 1 [Warning] |
+| onRobloxAudioDeviceStopRecording | Allow detecting when a game audio device stops recording. | `str - RobloxAudioDevice::StopRecording` | 1 [Warning] |
 | onGameAudioDeviceAvailable | Detect when Roblox has detected a new audio device | `dict - {"device_name": "Microphone", "device_uuid": "00000000-0000-0000-0000-000000000000", "device_index": 0, "connection_divisons": "1/2/3/4"}` | 1 [Warning] |
 | onGameUDMUXLoaded | Detect when Roblox Server IPs are loaded | `dict - {"connected_address": "123.45.67.89", "connected_port": 1234, "connected_rcc_address": "10.23.45.6", "connected_rcc_port": 1234}` | 2 [Caution] |
 | onGameTeleport | Detect when Roblox is trying to teleport | `str - [FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl` | 1 [Warning] |
@@ -57,11 +63,6 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameJoined | Detect when Roblox loads a game fully | `dict - {"ip": "127.0.0.1", "port": 443}` | 0 [Normal] |
 | onGameLeaving | Detect when Roblox leaves a game fully | `str - [FLog::SingleSurfaceApp] leaveUGCGameInternal` | 0 [Normal] |
 | onGameDisconnected | Detect when the user disconnects from a game | `dict - {"code": 0, "message": ".."}` | 0 [Normal] |
-| onRobloxVoiceChatMute | | `` | 0 [Normal] |
-| onRobloxVoiceChatMute | | `` | 0 [Normal] |
-| onRobloxVoiceChatMute | | `` | 0 [Normal] |
-| onRobloxVoiceChatMute | | `` | 0 [Normal] |
-
 
 If it says ".." for the data providing, it means it would be too long but gives point out anyway.
 In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
