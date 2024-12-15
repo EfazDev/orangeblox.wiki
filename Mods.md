@@ -106,6 +106,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | changeRobloxWindowSizeAndPosition | Change the Roblox Window Size and Position [Available in v1.4.6+] | 2 [Caution] |
 | focusRobloxWindow | Focus the Roblox Window to the top window [Available in v1.4.6+] | 2 [Caution] |
 | setRobloxWindowTitle | Set the Roblox Window Title [Windows Only] [Available in v1.4.6+] | 1 [Warning] |
+| getIfRobloxLaunched | Get if Roblox has launched from the bootstrap [Available in v1.5.0+] | 0 [Normal] |
 
 ### Auto-Detected Permissions
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
@@ -411,6 +412,26 @@ Focus the Roblox Window to the top window
 
 ```python 
 response = EfazRobloxBootstrapAPI.focusRobloxWindow() # -> Response
+```
+
+### EfazRobloxBootstrapAPI.getIfRobloxLaunched()
+Get if Roblox was launched by the bootstrap yet. [Useful for determining if Roblox is launched before interrupting the main loop]
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.5.0+
+
+```python 
+is_roblox_launched = EfazRobloxBootstrapAPI.getIfRobloxLaunched() # -> False
+```
+
+### EfazRobloxBootstrapAPI.requestInput(question, prompt: str="> ")
+Request an input from the user with a question [Takes effect if Roblox is not launched.]
+
+> [!IMPORTANT]
+> This function is only available in EfazRobloxBootstrapAPI v1.5.0+
+
+```python 
+response = EfazRobloxBootstrapAPI.requestInput("What's your favorite ice cream?", "> ") # -> str | None
 ```
 
 ### EfazRobloxBootstrapAPI.getDebugMode()
