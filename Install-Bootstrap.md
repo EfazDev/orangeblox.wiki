@@ -14,6 +14,7 @@ To download the latest version of Efaz's Roblox Bootstrap, go to the GitHub Repo
 To install Python, go to https://python.org/downloads/ and then download Python. Once you have downloaded the file, run it and then complete the installation process. You may also download Python by running InstallPython.bat (Windows) or InstallPython.sh (macOS) inside the zip file.
 
 <img width="645" alt="image" src="https://github.com/user-attachments/assets/c88e9433-ce23-4481-9dc3-bcc84c98231a">
+
 > [!IMPORTANT]
 > It is important that you follow this instruction!!
 
