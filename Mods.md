@@ -181,6 +181,8 @@ import OrangeAPI as orange; OrangeAPI = orange.OrangeAPI()
 ```
 
 ### OrangeAPI Variables
+These are variables that are inside the OrangeAPI class that are usually configured by the system!
+
 #### OrangeAPI.requestedFunctions
 This is a variable used for communicating with the bootstrap using getattr and setattr.
 
@@ -209,6 +211,8 @@ debug_mode = OrangeAPI.debugMode # -> bool
 ```
 
 ### OrangeAPI Classes
+These are classes inside the OrangeAPI class that are used and may be used for sending data!
+
 #### OrangeAPI.Request
 This is a class used for submitting data to the bootstrap in exchange for OrangeAPI.Response
 
@@ -236,6 +240,8 @@ This is a class used for generating data in a BloxstrapRPC compatible format (ak
 This is a class used to represent a Discord Webhook field in a transferable format.
 
 ### Bootstrap Information/Controls
+These are functions that can be used to fetch information about the bootstrap such as OS, bootstrap version or send requests such as sending a notification or Discord Webhook notification.
+
 #### OrangeAPI.getPlatform(static=False)
 Get the current running platform name. It may return Windows, macOS or Linux for when static is disabled. If it enabled, it will return platform.system()
 ```python 
@@ -361,6 +367,8 @@ false_res = OrangeAPI.checkIfResponseClass({"a": "b"}) # -> False
 ```
 
 ### Roblox Information
+These are functions that can be used to fetch information about Roblox such as versions and installation folder paths.
+
 #### OrangeAPI.getRobloxLogFolderSize(static=False)
 Permission: getRobloxLogFolderSize<br>
 Level: 0 [Normal]<br>
@@ -514,6 +522,8 @@ is_roblox_launched = OrangeAPI.getIfRobloxLaunched() # -> False
 ```
 
 ### Roblox Controls
+These are functions that can be used to control the launched Roblox window! Please know that all of these functions work for Windows but may not for macOS.
+
 #### OrangeAPI.changeRobloxWindowSizeAndPosition(size_x: int, size_y: int, position_x: int, position_y: int)
 Permission: changeRobloxWindowSizeAndPosition<br>
 Level: 2 [Caution]<br>
@@ -575,6 +585,8 @@ response = OrangeAPI.reprepareRoblox() # -> Response
 ```
 
 ### Configuration
+These are functions that can be used to get or save settings such as Configuration about the mod or the entire bootstrap.
+
 #### OrangeAPI.getFastFlagConfiguration()
 Permission: getFastFlagConfiguration<br>
 Level: 1 [Warning]<br>
@@ -633,6 +645,8 @@ response = OrangeAPI.setConfiguration("existing", "Woah") # -> Response
 ```
 
 ### Printing/Logging
+These are functions that can be used to print messages through the main console.
+
 #### OrangeAPI.printMainMessage(mes: str)
 Print a message on the python console using the bootstrap.
 
