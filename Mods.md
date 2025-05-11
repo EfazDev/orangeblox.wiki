@@ -25,7 +25,7 @@ If the user has enabled the mod through Mods Manager, the system will add/overwr
 
 ```/Applications/OrangeBlox.app/Contents/Resources/Mods/Template/contents/a.png -> /Applications/OrangeBlox.app/Contents/Resources/Versions/Roblox.app/Contents/Resources/contents/a.png```
 
-## Mod Mode Scripts
+## Mod Scripts
 Mod Mode Scripts allow you to run Python scripts while using events from your running Roblox game or functions from the bootstrap!
 
 ### Roblox Events
@@ -180,7 +180,8 @@ The OrangeAPI is an API that Mod Mode Scripts can use for getting or setting dat
 import OrangeAPI as orange; OrangeAPI = orange.OrangeAPI()
 ```
 
-### OrangeAPI.requestedFunctions
+### OrangeAPI Variables
+#### OrangeAPI.requestedFunctions
 This is a variable used for communicating with the bootstrap using getattr and setattr.
 
 > [!IMPORTANT]
@@ -190,14 +191,14 @@ This is a variable used for communicating with the bootstrap using getattr and s
 communicator = OrangeAPI.requestedFunctions # -> dict[OrangeAPI.Request]
 ```
 
-### OrangeAPI.launchedFromBootstrap
+#### OrangeAPI.launchedFromBootstrap
 This is a boolean variable used to indicate if the module is launched from the bootstrap or not.
 
 ```python 
 launched_from_bootstrap = OrangeAPI.launchedFromBootstrap # -> bool
 ```
 
-### OrangeAPI.debugMode
+#### OrangeAPI.debugMode
 This is a boolean variable that is enabled if the user is on debug mode.
 
 > [!IMPORTANT]
@@ -207,13 +208,14 @@ This is a boolean variable that is enabled if the user is on debug mode.
 debug_mode = OrangeAPI.debugMode # -> bool
 ```
 
-### OrangeAPI.Request
+### OrangeAPI Classes
+#### OrangeAPI.Request
 This is a class used for submitting data to the bootstrap in exchange for OrangeAPI.Response
 
 > [!IMPORTANT]
 > This class was moved to head in v1.4.1+ for security purposes and now returns an empty class that is not usable for communicating. 
 
-### OrangeAPI.Response
+#### OrangeAPI.Response
 This is a class used for returning data back in details such as success, code, response data, etc. 
 
 > [!IMPORTANT]
@@ -227,13 +229,14 @@ This is a class used for returning data back in details such as success, code, r
 | timed_out | If the command timed-out after 5 seconds | bool | `False` |
 | command | The command used [This may not match with the function name] | str | `displayNotification` |
 
-### OrangeAPI.BloxstrapRichPresence
+#### OrangeAPI.BloxstrapRichPresence
 This is a class used for generating data in a BloxstrapRPC compatible format (aka JSON string)
 
-### OrangeAPI.DiscordWebhookField
+#### OrangeAPI.DiscordWebhookField
 This is a class used to represent a Discord Webhook field in a transferable format.
 
-### OrangeAPI.getPlatform(static=False)
+### Bootstrap Information/Controls
+#### OrangeAPI.getPlatform(static=False)
 Get the current running platform name. It may return Windows, macOS or Linux for when static is disabled. If it enabled, it will return platform.system()
 ```python 
 platform = OrangeAPI.getPlatform(static=False)
@@ -245,45 +248,45 @@ else:
     print("Efaz's Roblox Bootstrap is not supported by the bootstrap. How?")
 ```
 
-### OrangeAPI.getFastFlagConfiguration()
-Permission: getFastFlagConfiguration<br>
-Level: 1 [Warning]<br>
-This gets the current user's FastFlagConfiguration data.
+#### OrangeAPI.about()
+Get basic info about the bootstrap such as version of both API and bootstrap itself!
+
+```python 
+response = OrangeAPI.about() # -> 
+# {
+#     "bootstrap_version": "2.0.0",
+#     "api_version": "2.0.0",
+# }
+```
+
+#### OrangeAPI.requestInput(question, prompt: str="> ")
+Request an input from the user with a question [Takes effect if Roblox is not launched.]
 
 > [!IMPORTANT]
-> The following keys below are not shown due to security:
-
-| Keys |
-| --- |
-| EFlagDiscordWebhookURL |
+> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.5.0+
 
 ```python 
-fflag_configuration = OrangeAPI.getFastFlagConfiguration()
-print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
+response = OrangeAPI.requestInput("What's your favorite ice cream?", "> ") # -> str | None
 ```
 
-### OrangeAPI.setFastFlagConfiguration(configuration: dict, full: bool=False)
-Permission: setFastFlagConfiguration<br>
-Level: 2 [Caution]<br>
-This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+#### OrangeAPI.getDebugMode()
+Get if the bootstrap is in Debug Mode
 
 ```python 
-response = OrangeAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+debug_mode = OrangeAPI.getDebugMode() # -> True
 ```
 
-### OrangeAPI.saveFastFlagConfiguration(configuration: dict, full: bool=False)
-Permission: saveFastFlagConfiguration<br>
-Level: 2 [Caution]<br>
-This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+#### OrangeAPI.getStudioMode()
+Get if the user launched Roblox Studio
 
-> [!WARNING]
-> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.0+
 
 ```python 
-response = OrangeAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+studio_mode = OrangeAPI.getStudioMode() # -> True
 ```
 
-### OrangeAPI.displayNotification(title="Mod Script", message="A mod script message!")
+#### OrangeAPI.displayNotification(title="Mod Script", message="A mod script message!")
 Permission: displayNotification<br>
 Level: 1 [Warning]<br>
 This sends a notification through the bootstrap into the current user's computer depending on the OS.
@@ -292,7 +295,7 @@ This sends a notification through the bootstrap into the current user's computer
 response = OrangeAPI.displayNotification("Hi!", "Hello Mod Mode User!") # -> Response class
 ```
 
-### OrangeAPI.generateModsManifest()
+#### OrangeAPI.generateModsManifest()
 Permission: generateModsManifest<br>
 Level: 0 [Normal]<br>
 Get information about all the user's installed mods!
@@ -314,7 +317,7 @@ mods = OrangeAPI.generateModsManifest() # ->
 # ]
 ```
 
-### OrangeAPI.sendBloxstrapRPC(command: str="SetRichPresence", data: Union[OrangeAPI.BloxstrapRichPresence, dict, str]={}, disableWebhook=True)
+#### OrangeAPI.sendBloxstrapRPC(command: str="SetRichPresence", data: Union[OrangeAPI.BloxstrapRichPresence, dict, str]={}, disableWebhook=True)
 Permission: sendBloxstrapRPC<br>
 Level: 2 [Caution]<br>
 This changes the current Discord Presence if found using BloxstrapRPC. If disableWebhook is enabled, the Discord webhook notification is disabled. [Original Example from Bloxstrap in Roblox Lua](https://github.com/bloxstraplabs/bloxstrap/wiki/Integrating-Bloxstrap-functionality-into-your-game#function-setrichpresence)
@@ -334,7 +337,31 @@ response = OrangeAPI.sendBloxstrapRPC("SetRichPresence", {
 }) # -> Response class
 ```
 
-### OrangeAPI.getRobloxLogFolderSize(static=False)
+#### OrangeAPI.sendDiscordWebhookMessage(title: str="Message from Mod Script", description: str=None, color: int=0, fields: list[DiscordWebhookField]=[], image: str="https://obx.efaz.dev/BootstrapImages/DiscordIcon.png")
+Permission: sendDiscordWebhookMessage<br>
+Level: 1 [Warning]<br>
+Send a Discord Webhook message to the user's Discord webhook!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.0+
+
+```python 
+response = OrangeAPI.sendDiscordWebhookMessage("Hello!", "How are you today?", 65280, [OrangeAPI.DiscordWebhookField("Doing great?", "True")], "https://cdn.efaz.dev/cdn/png/logo.png") # -> Response
+```
+
+#### OrangeAPI.checkIfResponseClass(suspected: OrangeAPI.Response?)
+Returns true if the provided value is a Response class value, otherwise returns false.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.1+
+
+```python 
+true_res = OrangeAPI.checkIfResponseClass(OrangeAPI.getLatestRobloxPid()) # -> True
+false_res = OrangeAPI.checkIfResponseClass({"a": "b"}) # -> False
+```
+
+### Roblox Information
+#### OrangeAPI.getRobloxLogFolderSize(static=False)
 Permission: getRobloxLogFolderSize<br>
 Level: 0 [Normal]<br>
 Get the current size of the Roblox Logs folder. If static mode is enabled, it will return the size of the Logs folder in bytes. Idk why would this be useful lol.
@@ -344,7 +371,7 @@ roblox_logs_size = OrangeAPI.getRobloxLogFolderSize() # -> "1 KB"
 roblox_logs_size_static = OrangeAPI.getRobloxLogFolderSize(static=True) # -> 1000
 ```
 
-### OrangeAPI.getLatestRobloxVersion(channel="LIVE")
+#### OrangeAPI.getLatestRobloxVersion(channel="LIVE")
 Permission: getLatestRobloxVersion<br>
 Level: 0 [Normal]<br>
 This pings the Roblox servers to get what's the latest Roblox version in a channel.
@@ -358,7 +385,7 @@ latest_roblox_version = OrangeAPI.getLatestRobloxVersion() # ->
 # }
 ```
 
-### OrangeAPI.getInstalledRobloxVersion()
+#### OrangeAPI.getInstalledRobloxVersion()
 Permission: getInstalledRobloxVersion<br>
 Level: 1 [Warning]<br>
 This gets the current Roblox version installed including the channel the user is connected to.
@@ -373,7 +400,7 @@ current_roblox_version = OrangeAPI.getInstalledRobloxVersion() # ->
 # }
 ```
 
-### OrangeAPI.getLatestOppositeRobloxVersion()
+#### OrangeAPI.getLatestOppositeRobloxVersion()
 Permission: getLatestOppositeRobloxVersion<br>
 Level: 1 [Warning]<br>
 Get the latest version of the opposite application (Roblox Player -> Studio, Studio -> Player)
@@ -390,7 +417,7 @@ latest_opposite_roblox_version = OrangeAPI.getLatestOppositeRobloxVersion() # ->
 # }
 ```
 
-### OrangeAPI.getOppositeInstalledRobloxVersion()
+#### OrangeAPI.getOppositeInstalledRobloxVersion()
 Permission: getOppositeInstalledRobloxVersion<br>
 Level: 1 [Warning]<br>
 Get the current version of the opposite application (Roblox Player -> Studio, Studio -> Player)
@@ -408,7 +435,7 @@ current_opposite_roblox_version = OrangeAPI.getOppositeInstalledRobloxVersion() 
 # }
 ```
 
-### OrangeAPI.getRobloxInstallFolder()
+#### OrangeAPI.getRobloxInstallFolder()
 Permission: getRobloxInstallationFolder<br>
 Level: 2 [Caution]<br>
 This gets where Roblox is installed at. This may change between versions or operating systems.
@@ -417,7 +444,7 @@ This gets where Roblox is installed at. This may change between versions or oper
 current_roblox_location = OrangeAPI.getRobloxInstallFolder() # -> "/Applications/Roblox.app/"
 ```
 
-### OrangeAPI.getIfRobloxIsOpen(pid="")
+#### OrangeAPI.getIfRobloxIsOpen(pid="")
 Permission: getIfRobloxIsOpen<br>
 Level: 1 [Warning]<br>
 This gets if Roblox is currently open using the following PID provided if got or using the latest open Roblox window.
@@ -426,7 +453,7 @@ This gets if Roblox is currently open using the following PID provided if got or
 is_roblox_opened = OrangeAPI.getIfRobloxIsOpen() # -> True
 ```
 
-### OrangeAPI.getLatestRobloxPid()
+#### OrangeAPI.getLatestRobloxPid()
 Permission: getLatestRobloxPid<br>
 Level: 1 [Warning]<br>
 Get the latest Roblox window PID opened
@@ -435,7 +462,7 @@ Get the latest Roblox window PID opened
 roblox_pid = OrangeAPI.getLatestRobloxPid() # -> "6969"
 ```
 
-### OrangeAPI.getOpenedRobloxPids()
+#### OrangeAPI.getOpenedRobloxPids()
 Permission: getOpenedRobloxPids<br>
 Level: 1 [Warning]<br>
 Get all the currently opened Roblox PIDs
@@ -447,79 +474,7 @@ Get all the currently opened Roblox PIDs
 roblox_pids = OrangeAPI.getOpenedRobloxPids() # -> ["6969", "1234"]
 ```
 
-### OrangeAPI.changeRobloxWindowSizeAndPosition(size_x: int, size_y: int, position_x: int, position_y: int)
-Permission: changeRobloxWindowSizeAndPosition<br>
-Level: 2 [Caution]<br>
-Change the Roblox Window Size and Position
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.6+
-
-```python 
-response = OrangeAPI.changeRobloxWindowSizeAndPosition(400, 300, 0, 0) # -> Response
-```
-
-### OrangeAPI.setRobloxWindowTitle(title: str)
-Permission: setRobloxWindowTitle<br>
-Level: 1 [Warning]<br>
-Set the Roblox Window Title [Windows Only]
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.6+
-
-```python 
-response = OrangeAPI.setRobloxWindowTitle("Roblox - Playing GUESTY") # -> Response
-```
-
-### OrangeAPI.setRobloxWindowIcon(icon: str)
-Permission: setRobloxWindowIcon<br>
-Level: 1 [Warning]<br>
-Set the Roblox Window Icon [Windows Only]
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI v2.0.0+
-
-```python 
-response = OrangeAPI.setRobloxWindowIcon("C:\\Users\\EfazDev\\AppData\\Local\\OrangeBlox\\Mods\\Template\\PingingRoblox.ico") # -> Response
-```
-
-### OrangeAPI.focusRobloxWindow()
-Permission: focusRobloxWindow<br>
-Level: 2 [Caution]<br>
-Focus the Roblox Window to the top window
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.6+
-
-```python 
-response = OrangeAPI.focusRobloxWindow() # -> Response
-```
-
-### OrangeAPI.reprepareRoblox()
-Permission: reprepareRoblox<br>
-Level: 2 [Caution]<br>
-Reprepare Roblox again if not opened. It is useful if your script has changed the user's mods.
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI v2.0.0+
-
-```python 
-response = OrangeAPI.reprepareRoblox() # -> Response
-```
-
-### OrangeAPI.sendDiscordWebhookMessage(title: str="Message from Mod Script", description: str=None, color: int=0, fields: list[DiscordWebhookField]=[], image: str="https://obx.efaz.dev/BootstrapImages/DiscordIcon.png")
-Permission: sendDiscordWebhookMessage<br>
-Level: 1 [Warning]<br>
-Send a Discord Webhook message to the user's Discord webhook!
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI v2.0.0+
-
-```python 
-response = OrangeAPI.sendDiscordWebhookMessage("Hello!", "How are you today?", 65280, [OrangeAPI.DiscordWebhookField("Doing great?", "True")], "https://cdn.efaz.dev/cdn/png/logo.png") # -> Response
-```
-
-### OrangeAPI.getRobloxAppSettings()
+#### OrangeAPI.getRobloxAppSettings()
 Permission: getRobloxAppSettings<br>
 Level: 2 [Caution]<br>
 Get information about the Roblox client such as the logged in user, accessible polciies and settings.
@@ -548,7 +503,7 @@ app_settings = OrangeAPI.getRobloxAppSettings() # ->
 # }
 ```
 
-### OrangeAPI.getIfRobloxLaunched()
+#### OrangeAPI.getIfRobloxLaunched()
 Get if Roblox was launched by the bootstrap yet. [Useful for determining if Roblox is launched before interrupting the main loop]
 
 > [!IMPORTANT]
@@ -558,34 +513,107 @@ Get if Roblox was launched by the bootstrap yet. [Useful for determining if Robl
 is_roblox_launched = OrangeAPI.getIfRobloxLaunched() # -> False
 ```
 
-### OrangeAPI.requestInput(question, prompt: str="> ")
-Request an input from the user with a question [Takes effect if Roblox is not launched.]
+### Roblox Controls
+#### OrangeAPI.changeRobloxWindowSizeAndPosition(size_x: int, size_y: int, position_x: int, position_y: int)
+Permission: changeRobloxWindowSizeAndPosition<br>
+Level: 2 [Caution]<br>
+Change the Roblox Window Size and Position
 
 > [!IMPORTANT]
-> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.5.0+
+> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.6+
 
 ```python 
-response = OrangeAPI.requestInput("What's your favorite ice cream?", "> ") # -> str | None
+response = OrangeAPI.changeRobloxWindowSizeAndPosition(400, 300, 0, 0) # -> Response
 ```
 
-### OrangeAPI.getDebugMode()
-Get if the bootstrap is in Debug Mode
+#### OrangeAPI.setRobloxWindowTitle(title: str)
+Permission: setRobloxWindowTitle<br>
+Level: 1 [Warning]<br>
+Set the Roblox Window Title [Windows Only]
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.6+
 
 ```python 
-debug_mode = OrangeAPI.getDebugMode() # -> True
+response = OrangeAPI.setRobloxWindowTitle("Roblox - Playing GUESTY") # -> Response
 ```
 
-### OrangeAPI.getStudioMode()
-Get if the user launched Roblox Studio
+#### OrangeAPI.setRobloxWindowIcon(icon: str)
+Permission: setRobloxWindowIcon<br>
+Level: 1 [Warning]<br>
+Set the Roblox Window Icon [Windows Only]
 
 > [!IMPORTANT]
 > This function is only available in OrangeAPI v2.0.0+
 
 ```python 
-studio_mode = OrangeAPI.getStudioMode() # -> True
+response = OrangeAPI.setRobloxWindowIcon("C:\\Users\\EfazDev\\AppData\\Local\\OrangeBlox\\Mods\\Template\\PingingRoblox.ico") # -> Response
 ```
 
-### OrangeAPI.getConfiguration(name="*")
+#### OrangeAPI.focusRobloxWindow()
+Permission: focusRobloxWindow<br>
+Level: 2 [Caution]<br>
+Focus the Roblox Window to the top window
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.6+
+
+```python 
+response = OrangeAPI.focusRobloxWindow() # -> Response
+```
+
+#### OrangeAPI.reprepareRoblox()
+Permission: reprepareRoblox<br>
+Level: 2 [Caution]<br>
+Reprepare Roblox again if not opened. It is useful if your script has changed the user's mods.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.0+
+
+```python 
+response = OrangeAPI.reprepareRoblox() # -> Response
+```
+
+### Configuration
+#### OrangeAPI.getFastFlagConfiguration()
+Permission: getFastFlagConfiguration<br>
+Level: 1 [Warning]<br>
+This gets the current user's FastFlagConfiguration data.
+
+> [!IMPORTANT]
+> The following keys below are not shown due to security:
+
+| Keys |
+| --- |
+| EFlagDiscordWebhookURL |
+
+```python 
+fflag_configuration = OrangeAPI.getFastFlagConfiguration()
+print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
+```
+
+#### OrangeAPI.setFastFlagConfiguration(configuration: dict, full: bool=False)
+Permission: setFastFlagConfiguration<br>
+Level: 2 [Caution]<br>
+This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+```python 
+response = OrangeAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+```
+
+#### OrangeAPI.saveFastFlagConfiguration(configuration: dict, full: bool=False)
+Permission: saveFastFlagConfiguration<br>
+Level: 2 [Caution]<br>
+This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+> [!WARNING]
+> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
+
+```python 
+response = OrangeAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+```
+
+#### OrangeAPI.getConfiguration(name="*")
 Get all configurations from name "*" or one configuration from name if existing.
 
 ```python 
@@ -594,7 +622,7 @@ existing_configuration = OrangeAPI.getConfiguration("existing") # -> "Woah"
 non_existing_configuration = OrangeAPI.getConfiguration("non_existing") # -> None
 ```
 
-### OrangeAPI.setConfiguration(name="*", data=None)
+#### OrangeAPI.setConfiguration(name="*", data=None)
 Set a configuration in a name. Values must be usable in a JSON format. If the name is a "*", the data provided must be in a dictionary like `{"existing": "Woah"}` for example.
 
 > [!IMPORTANT]
@@ -604,18 +632,8 @@ Set a configuration in a name. Values must be usable in a JSON format. If the na
 response = OrangeAPI.setConfiguration("existing", "Woah") # -> Response
 ```
 
-### OrangeAPI.checkIfResponseClass(suspected: OrangeAPI.Response?)
-Returns true if the provided value is a Response class value, otherwise returns false.
-
-> [!IMPORTANT]
-> This function is only available in OrangeAPI/EfazRobloxBootstrapAPI v1.4.1+
-
-```python 
-true_res = OrangeAPI.checkIfResponseClass(OrangeAPI.getLatestRobloxPid()) # -> True
-false_res = OrangeAPI.checkIfResponseClass({"a": "b"}) # -> False
-```
-
-### OrangeAPI.printMainMessage(mes: str)
+### Printing/Logging
+#### OrangeAPI.printMainMessage(mes: str)
 Print a message on the python console using the bootstrap.
 
 > [!IMPORTANT]
@@ -625,7 +643,7 @@ Print a message on the python console using the bootstrap.
 OrangeAPI.printMainMessage("Hello World!") # -> None
 ```
 
-### OrangeAPI.printSuccessMessage(mes: str)
+#### OrangeAPI.printSuccessMessage(mes: str)
 Print a green message on the python console using the bootstrap. [Indicates success]
 
 > [!IMPORTANT]
@@ -635,7 +653,7 @@ Print a green message on the python console using the bootstrap. [Indicates succ
 OrangeAPI.printSuccessMessage("Woo!") # -> None
 ```
 
-### OrangeAPI.printColoredMessage(mes: str)
+#### OrangeAPI.printColoredMessage(mes: str)
 Print a message on the python console using an ANSI 256 bit color number.
 
 > [!IMPORTANT]
@@ -645,7 +663,7 @@ Print a message on the python console using an ANSI 256 bit color number.
 OrangeAPI.printColoredMessage("Hello World!", 202) # -> None
 ```
 
-### OrangeAPI.printErrorMessage(mes: str)
+#### OrangeAPI.printErrorMessage(mes: str)
 Print a red message on the python console using the bootstrap. [Indicates error]
 
 > [!IMPORTANT]
@@ -655,7 +673,7 @@ Print a red message on the python console using the bootstrap. [Indicates error]
 OrangeAPI.printErrorMessage("Uh oh!") # -> None
 ```
 
-### OrangeAPI.printDebugMessage(mes: str)
+#### OrangeAPI.printDebugMessage(mes: str)
 Print a yellow message on the python console using the bootstrap IF debug mode is enabled. [Indicates warning]
 
 > [!IMPORTANT]
@@ -665,7 +683,7 @@ Print a yellow message on the python console using the bootstrap IF debug mode i
 OrangeAPI.printDebugMessage("Wait!") # -> None
 ```
 
-### OrangeAPI.printWarnMessage(mes: str)
+#### OrangeAPI.printWarnMessage(mes: str)
 Print a yellow message on the python console using the bootstrap. [Indicates warning]
 
 > [!IMPORTANT]
@@ -673,17 +691,6 @@ Print a yellow message on the python console using the bootstrap. [Indicates war
 
 ```python 
 OrangeAPI.printWarnMessage("Wait!") # -> None
-```
-
-### OrangeAPI.about()
-Get basic info about the bootstrap such as version of both API and bootstrap itself!
-
-```python 
-response = OrangeAPI.about() # -> 
-# {
-#     "bootstrap_version": "2.0.0",
-#     "api_version": "2.0.0",
-# }
 ```
 
 ## 🍊 Page Wrote by @EfazDev 🍊
