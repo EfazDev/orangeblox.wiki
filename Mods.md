@@ -98,6 +98,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | Key | Description | Level |
 | --- | --- | --- |
 | fastFlagConfiguration | Edit or view your bootstrap configuration file [Automated] | 3 [Dangerous] |
+| configuration | Edit or view your bootstrap configuration file [Automated] | 3 [Dangerous] |
 | editMainExecutable | Edit the main bootstrap executable [Automated] | 4 [Extreme] |
 | editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable [Automated] | 4 [Extreme] |
 | editOrangeAPIExecutable | Edit the editOrangeAPIExecutable executable [Automated] | 4 [Extreme] |
@@ -121,9 +122,12 @@ These permissions are for allowing requirements from the bootstrap while letting
 | getInstalledRobloxVersion | Get the currently installed Roblox version [Available in v1.3.0+] | 1 [Warning] |
 | getRobloxInstallationFolder | Get the Roblox installation folder [Available in v1.3.0+] | 2 [Caution] |
 | getIfRobloxIsOpen | Get if the Roblox client is open [Available in v1.3.0+] | 1 [Warning] |
-| getFastFlagConfiguration | View your bootstrap configuration file [Available in v1.3.0+] | 1 [Warning] |
-| setFastFlagConfiguration | Set your bootstrap configuration within executable [Available in v1.3.0+] | 2 [Caution] |
-| saveFastFlagConfiguration | Edit and save your bootstrap configuration file [Available in v1.3.0+] | 2 [Caution] |
+| getMainConfiguration | View your bootstrap configuration file [Available in v2.0.1+] | 1 [Warning] |
+| setMainConfiguration | Set your bootstrap configuration within executable [Available in v2.0.1+] | 2 [Caution] |
+| saveMainConfiguration | Edit and save your bootstrap configuration file [Available in v2.0.1+] | 2 [Caution] |
+| getFastFlagConfiguration | View your bootstrap configuration file [Available in v1.3.0+, **Expiring in v2.5.0**] | 1 [Warning] |
+| setFastFlagConfiguration | Set your bootstrap configuration within executable [Available in v1.3.0+, **Expiring in v2.5.0**] | 2 [Caution] |
+| saveFastFlagConfiguration | Edit and save your bootstrap configuration file [Available in v1.3.0+, **Expiring in v2.5.0**] | 2 [Caution] |
 | getLatestRobloxPid | Get the current latest Roblox window's PID [Available in v1.3.0+] | 1 [Warning] |
 | getOpenedRobloxPids | Get all the currently opened Roblox PIDs [Available in v1.4.5+] | 1 [Warning] |
 | changeRobloxWindowSizeAndPosition | Change the Roblox Window Size and Position [Available in v1.4.6+] | 2 [Caution] |
@@ -147,7 +151,8 @@ Some permissions may be auto-detected due to keep security and would always let 
 | editOrangeAPIExecutable | "OrangeAPI.py" | 4 [Extreme] |
 | editModScript | "ModScript.py" | 4 [Extreme] |
 | usageOfRobloxFastFlagsInstaller | "RobloxFastFlagsInstaller" | 3 [Dangerous] |
-| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Dangerous] |
+| fastFlagConfiguration | "FastFlagConfiguration" | 3 [Dangerous] |
+| configuration | "MainConfig" | 3 [Dangerous] |
 | importOtherModules | "importlib" | 2 [Caution] |
 | runOtherScripts | "subprocess" | 2 [Caution] |
 | configureModModes | "Mods" | 2 [Caution] |
