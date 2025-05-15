@@ -1,14 +1,14 @@
 ## Requirements
-1. [Full ZIP file](https://github.com/EfazDev/orangeblox/archive/refs/heads/main.zip) => [#Download Latest Version](https://github.com/EfazDev/roblox-bootstrap/wiki/Install-Bootstrap#download-latest-version)
+1. [Latest ZIP of OrangeBlox](https://github.com/EfazDev/orangeblox/releases/latest) => [#Download Latest Version](https://github.com/EfazDev/roblox-bootstrap/wiki/Install-Bootstrap#download-latest-version)
 2. [Python 3.11+](https://www.python.org/downloads/) => [#Install Python](https://github.com/EfazDev/orangeblox/wiki/Install-Bootstrap#install-python)
 3. Python Modules: <br>
    macOS: pip install pypresence pyobjc-core pyobjc-framework-Quartz pyobjc-framework-Cocoa posix-ipc requests plyer <br>
    Windows: pip install pypresence requests pywin32 plyer
 
 ## Download Latest Version
-To download the latest version of OrangeBlox, go to the GitHub Repository, click the big Code button, and then Download ZIP.
+To download the latest version of OrangeBlox, go to the GitHub Repository, go to the Releases tab and download the latest release as a ZIP file (from Source Code).
 
-<img width="423" alt="image" src="https://github.com/user-attachments/assets/f7665e50-3a95-456b-b6d8-6f0713978a77">
+<img width="710" alt="image" src="https://github.com/user-attachments/assets/b2f2767f-1a70-47c5-9bb6-917872eb9d14" />
 
 ## Install Python
 To install Python, go to https://python.org/downloads/ and then download Python. Once you have downloaded the file, run it and then complete the installation process. You may also download Python by running InstallPython.bat (Windows) or InstallPython.sh (macOS) inside the zip file.
@@ -16,7 +16,7 @@ To install Python, go to https://python.org/downloads/ and then download Python.
 <img width="645" alt="image" src="https://github.com/user-attachments/assets/c88e9433-ce23-4481-9dc3-bcc84c98231a">
 
 > [!IMPORTANT]
-> It is important that you follow this instruction!!
+> This bootstrap uses Python executables installed on your computer to run. If you don't do this step, you won't be able to use OrangeBlox.
 
 ## Anti-Virus Information
 > [!IMPORTANT]
