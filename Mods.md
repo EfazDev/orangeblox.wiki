@@ -592,10 +592,13 @@ response = OrangeAPI.reprepareRoblox() # -> Response
 ### Configuration
 These are functions that can be used to get or save settings such as Configuration about the mod or the entire bootstrap.
 
-#### OrangeAPI.getFastFlagConfiguration()
-Permission: getFastFlagConfiguration<br>
+#### OrangeAPI.getMainConfiguration()
+Permission: getMainConfiguration<br>
 Level: 1 [Warning]<br>
 This gets the current user's FastFlagConfiguration data.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.1+
 
 > [!IMPORTANT]
 > The following keys below are not shown due to security:
@@ -609,10 +612,60 @@ fflag_configuration = OrangeAPI.getFastFlagConfiguration()
 print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
 ```
 
+#### OrangeAPI.setMainConfiguration(configuration: dict, full: bool=False)
+Permission: setMainConfiguration<br>
+Level: 2 [Caution]<br>
+This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.1+
+
+```python 
+response = OrangeAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+```
+
+#### OrangeAPI.saveMainConfiguration(configuration: dict, full: bool=False)
+Permission: saveMainConfiguration<br>
+Level: 2 [Caution]<br>
+This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.1+
+
+> [!WARNING]
+> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
+
+```python 
+response = OrangeAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+```
+
+#### OrangeAPI.getFastFlagConfiguration()
+Permission: getFastFlagConfiguration<br>
+Level: 1 [Warning]<br>
+This gets the current user's FastFlagConfiguration data.
+
+> [!IMPORTANT]
+> The following keys below are not shown due to security:
+
+| Keys |
+| --- |
+| EFlagDiscordWebhookURL |
+
+> [!WARNING]
+> In OrangeBlox v2.5.0, this function will be removed as replaced of getMainConfiguration.
+
+```python 
+fflag_configuration = OrangeAPI.getFastFlagConfiguration()
+print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
+```
+
 #### OrangeAPI.setFastFlagConfiguration(configuration: dict, full: bool=False)
 Permission: setFastFlagConfiguration<br>
 Level: 2 [Caution]<br>
 This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+
+> [!WARNING]
+> In OrangeBlox v2.5.0, this function will be removed as replaced of setMainConfiguration.
 
 ```python 
 response = OrangeAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
@@ -625,6 +678,9 @@ This sets the current user's FastFlagConfiguration data through the current wind
 
 > [!WARNING]
 > Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
+
+> [!WARNING]
+> In OrangeBlox v2.5.0, this function will be removed as replaced of saveMainConfiguration.
 
 ```python 
 response = OrangeAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
