@@ -63,6 +63,7 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameTeleport | Detect when Roblox is trying to teleport | `str - [FLog::UgcExperienceController] UgcExperienceController: doTeleport: joinScriptUrl` | 1 [Warning] |
 | onGameTeleportFailed | Detect when teleporting fails | `str - raiseTeleportInitFailedEvent` | 1 [Warning] |
 | onGameJoinInfo | Detect when Game Join Information is loaded | `dict - {"placeId": int, "jobId": str, "username": str, "userId": int, "displayName": str, "universeId": int, "isTeleport": bool, "followUserId": int}` | 2 [Caution] |
+| onWatchdogReconnection | Detect when the Roblox Log Watchdog reconnects | `None` | 0 [Normal] |
 | onGameJoined | Detect when Roblox loads a game fully | `dict - {"ip": "127.0.0.1", "port": 443}` | 0 [Normal] |
 | onGameLeaving | Detect when Roblox leaves a game fully | `str - [FLog::SingleSurfaceApp] leaveUGCGameInternal` | 0 [Normal] |
 | onGameDisconnected | Detect when the user disconnects from a game | `dict - {"code": 0, "message": ".."}` | 0 [Normal] |
@@ -85,6 +86,8 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onPluginUnloading [STUDIO ONLY] | Allow detecting when a plugin is unloading | `dict - {"plugin_id": "Plugin ID", "datamodel": "DataModel Hash ID"}` | 1 [Warning] |
 | onRobloxSaved [STUDIO ONLY] | Allow detecting when Roblox has saved to Roblox | `str - [FLog::StudioTimingLog] ======== Studio Save To Cloud Times =======` | 1 [Warning] |
 | onNewStudioLaunching [STUDIO ONLY] | Allow detecting when a new Roblox Studio window is created | `str - [FLog::StudioKeyEvents] launching new studio instance` | 1 [Warning] |
+| onGameLoaded [STUDIO ONLY] | Detect when the Roblox Studio game fully loads | `str - [telemetryLog] TaskNames: OpenPlaceSuccess` | 1 [Warning] |
+| onLostConnection [STUDIO ONLY] | Detect when you disconnect from a Roblox Studio Team Create session | `str - [FLog::TeamCreateManager] Disconnected due to Lost connection to the game server, please reconnect` | 1 [Warning] |
 
 If it says ".." for the data providing, it means it would be too long but gives point out anyway.
 In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
