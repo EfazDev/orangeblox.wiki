@@ -273,6 +273,18 @@ response = OrangeAPI.about() # ->
 # }
 ```
 
+#### OrangeAPI.getIfBootstrapSupported(needed_version: str)
+Get if the provided bootstrap version number is supported within the bootstrap (Provided >= Bootstrap)!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.0.2+
+
+```python 
+# Current Version: v2.0.2
+supported = OrangeAPI.getIfBootstrapSupported("2.0.1") # -> True
+not_supported = OrangeAPI.getIfBootstrapSupported("3.0.0") # -> False
+```
+
 #### OrangeAPI.requestInput(question, prompt: str="> ")
 Request an input from the user with a question [Takes effect if Roblox is not launched.]
 
