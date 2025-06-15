@@ -25,8 +25,10 @@ If the user has enabled the mod through Mods Manager, the system will add/overwr
 
 ```/Applications/OrangeBlox.app/Contents/Resources/Mods/Template/contents/a.png -> /Applications/OrangeBlox.app/Contents/Resources/Versions/Roblox.app/Contents/Resources/contents/a.png```
 
+```{mod_folder}/contents/a.png -> {roblox_app}/contents/a.png```
+
 ## Mod Scripts
-Mod Mode Scripts allow you to run Python scripts while using events from your running Roblox game or functions from the bootstrap!
+Mod Scripts allow you to run Python scripts while using events from your running Roblox game or functions from the bootstrap!
 
 ### Roblox Events
 These permissions are for detecting events from the Roblox logs from the RobloxFastFlagsInstaller executable. Here's a list of permissions that could be used:
@@ -107,7 +109,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | editOrangeAPIExecutable | Edit the editOrangeAPIExecutable executable [Automated] | 4 [Extreme] |
 | editModScript | Edit ModScript.py executable [Automated] | 4 [Extreme] |
 | notifications | Configure or send notifications through Bootstrap [Automated] | 1 [Warning] |
-| configureModModes | Configure your mod modes [Automated] | 2 [Caution] |
+| configureModModes | Configure your mods [Automated] | 2 [Caution] |
 | configureRobloxBranding | Configure your Roblox client's branding [Automated] | 1 [Warning] |
 | configureRobloxStudioBranding | Configure your Roblox studio's branding [Automated] | 1 [Warning] |
 | importOtherModules | Import outside modules from source [Automated] | 2 [Caution] |
@@ -155,13 +157,14 @@ Some permissions may be auto-detected due to keep security and would always let 
 | editModScript | "ModScript.py" | 4 [Extreme] |
 | usageOfRobloxFastFlagsInstaller | "RobloxFastFlagsInstaller" | 3 [Dangerous] |
 | fastFlagConfiguration | "FastFlagConfiguration" | 3 [Dangerous] |
-| configuration | "MainConfig" | 3 [Dangerous] |
+| configuration | "Configuration.json" | 3 [Dangerous] |
 | importOtherModules | "importlib" | 2 [Caution] |
 | runOtherScripts | "subprocess" | 2 [Caution] |
 | configureModModes | "Mods" | 2 [Caution] |
 | notifications | "AppNotification" | 1 [Warning] |
 | configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
 | configureDeathSounds | "DeathSounds" | 1 [Warning] |
+| configurePlayerSounds | "PlayerSounds" | 1 [Warning] |
 | configureCursors | "Cursors" | 1 [Warning] |
 | configureAvatarMaps | "AvatarEditorMaps" | 1 [Warning] |
 
@@ -179,7 +182,7 @@ Some functions are taken controlled or removed by the bootstrap in order to ensu
 | `__import__()` | To prevent use of modules needed from code import. | Removed | Empty | Empty |
 
 ### OrangeAPI
-The OrangeAPI is an API that Mod Mode Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "OrangeAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the OrangeBlox folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
+The OrangeAPI is an API that Mod Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "OrangeAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the OrangeBlox folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
 
 > [!IMPORTANT]
 > OrangeAPI is only supported on OrangeBlox v2.0.0+. Any other versions like Efaz's Roblox Bootstrap v1.5.9 or below is unable to use this API. Please use the Efaz's Roblox Bootstrap API in order to support Efaz's Roblox Bootstrap v1.3.0-v1.5.9.
@@ -247,6 +250,9 @@ This is a class used for generating data in a BloxstrapRPC compatible format (ak
 #### OrangeAPI.DiscordWebhookField
 This is a class used to represent a Discord Webhook field in a transferable format.
 
+#### OrangeAPI.DiscordWebhookField
+This is the response class used after using the unzipFile function.
+
 ### Bootstrap Information/Controls
 These are functions that can be used to fetch information about the bootstrap such as OS, bootstrap version or send requests such as sending a notification or Discord Webhook notification.
 
@@ -260,6 +266,68 @@ elif platform == "Windows":
     print("User is running Windows!")
 else:
     print("Efaz's Roblox Bootstrap is not supported by the bootstrap. How?")
+```
+
+#### OrangeAPI.getIfOSSupported(windows_build: int=0, macos_version: tuple=(0,0,0))
+Permission: getIfOSSupported<br>
+Level: 0 [Normal]<br>
+Get if your operating system version is within a certain version.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+is_supported = OrangeAPI.getIfOSSupported(windows_build=17134, macos_version=(10,13,0)) # -> True
+```
+
+#### OrangeAPI.getIfPythonSupported(major: int=3, minor: int=13, patch: int=2)
+Permission: getIfPythonSupported<br>
+Level: 0 [Normal]<br>
+Get if the running Python executable is supported within a version number.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+# Python 3.13.4
+is_supported = OrangeAPI.getIfPythonSupported(3, 13, 0) # -> True
+
+# Python 3.12.1
+is_supported = OrangeAPI.getIfPythonSupported(3, 13, 0) # -> False
+```
+
+#### OrangeAPI.getIfConnectedToInternet()
+Permission: getIfConnectedToInternet<br>
+Level: 1 [Warning]<br>
+Get if the user is connected to the internet.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+connected_to_internet = OrangeAPI.getIfConnectedToInternet() # -> True
+```
+
+#### OrangeAPI.unzipFile(path: str, output: str, look_for: list=[], export_out: list=[], either: bool=False, check: bool=True)
+Permission: unzipFile<br>
+Level: 2 [Caution]<br>
+Unzip a ZIP file into a specific directory
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+unzip_res = OrangeAPI.unzipFile("./packed.zip", "./resources") # -> OrangeAPI.UnzipResponse
+```
+
+#### OrangeAPI.getIf32BitWindows()
+Get if the user is running the bootstrap on a 32 bit copy of Python for Windows.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+32_bit_windows = OrangeAPI.getIf32BitWindows() # -> False
 ```
 
 #### OrangeAPI.about()
@@ -318,7 +386,7 @@ Level: 1 [Warning]<br>
 This sends a notification through the bootstrap into the current user's computer depending on the OS.
 
 ```python 
-response = OrangeAPI.displayNotification("Hi!", "Hello Mod Mode User!") # -> Response class
+response = OrangeAPI.displayNotification("Hi!", "Hello Mod User!") # -> Response class
 ```
 
 #### OrangeAPI.generateModsManifest()
@@ -384,6 +452,58 @@ Returns true if the provided value is a Response class value, otherwise returns 
 ```python 
 true_res = OrangeAPI.checkIfResponseClass(OrangeAPI.getLatestRobloxPid()) # -> True
 false_res = OrangeAPI.checkIfResponseClass({"a": "b"}) # -> False
+```
+
+#### OrangeAPI.getRequest(url: str, headers: dict[str, str]={}, cookies: typing.Union[dict[str, str], str]={}, auth: list[str]=[], timeout: float=30.0, follow_redirects: bool=False)
+Permission: getRequest<br>
+Level: 1 [Warning]<br>
+Make a GET request to any website and retrieve data from it.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+get_request = OrangeAPI.getRequest("https://api.efaz.dev").json # -> {"success": True, "message": "OK", "code": 200}
+```
+
+#### OrangeAPI.postRequest(url: str, data: typing.Union[dict, list, str], headers: dict[str, str]={}, cookies: typing.Union[dict[str, str], str]={}, auth: list[str]=[], timeout: float=30.0, follow_redirects: bool=False)
+Permission: postRequest<br>
+Level: 2 [Caution]<br>
+Make a POST request to any website and send data to it.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+post_request = OrangeAPI.postRequest("https://api.efaz.dev/api/hello/welcome", "{}").json # -> 
+# {
+#     "success": true, 
+#     "message": "Welcome!", 
+#     "method": "POST", 
+#     "ip-address": "###.###.###.###", 
+#     "x-efazdev-api": "#######-####-####-####-############", 
+#     "code": 200
+# }
+```
+
+#### OrangeAPI.deleteRequest(url: str, headers: dict[str, str]={}, cookies: typing.Union[dict[str, str], str]={}, auth: list[str]=[], timeout: float=30.0, follow_redirects: bool=False)
+Permission: deleteRequest<br>
+Level: 2 [Caution]<br>
+Make a DELETE request to any website and delete data from it.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.1.0+
+
+```python 
+delete_request = OrangeAPI.deleteRequest("https://api.efaz.dev/api/hello/bye").json # -> 
+# {
+#     "success": true, 
+#     "message": "Bye!", 
+#     "method": "DELETE", 
+#     "ip-address": "###.###.###.###", 
+#     "x-efazdev-api": "#######-####-####-####-############", 
+#     "code": 200
+# }
 ```
 
 ### Roblox Information
