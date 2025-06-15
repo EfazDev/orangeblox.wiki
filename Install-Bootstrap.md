@@ -1,10 +1,10 @@
 ## Requirements
-1. [Latest ZIP of OrangeBlox](https://github.com/EfazDev/orangeblox/releases/latest) => [#Download Latest Version](https://github.com/EfazDev/roblox-bootstrap/wiki/Install-Bootstrap#download-latest-version)
-2. [Windows 10.0.17134 (April 2018)](https://www.microsoft.com/en-us/software-download/) or [macOS 10.13 (High Sierra)](https://apps.apple.com/us/app/macos-high-sierra/id1246284741)
-3. [Python 3.11+](https://www.python.org/downloads/) => [#Install Python](https://github.com/EfazDev/orangeblox/wiki/Install-Bootstrap#install-python)
+1. [Latest ZIP of OrangeBlox](https://github.com/EfazDev/orangeblox/releases/latest)
+2. [Windows 10.0.17134+ (April 2018)](https://www.microsoft.com/en-us/software-download/) or [macOS 10.13+ (High Sierra)](https://apps.apple.com/us/app/macos-high-sierra/id1246284741)
+3. [Python 3.11+](https://www.python.org/downloads/) (You may install Python 3.13.5 from InstallPython.bat (Windows) or from InstallPython.sh (macOS))
 4. Python Modules: <br>
-   macOS: pip install pypresence pyobjc-core pyobjc-framework-Quartz pyobjc-framework-Cocoa posix-ipc requests plyer <br>
-   Windows: pip install pypresence requests pywin32 plyer
+   macOS: pip install pypresence pyobjc-core pyobjc-framework-Quartz pyobjc-framework-Cocoa posix-ipc requests plyer psutil <br>
+   Windows: pip install pypresence requests pywin32 plyer psutil
 
 ## Download Latest Version
 To download the latest version of OrangeBlox, go to the GitHub Repository, go to the Releases tab and download the latest release as a ZIP file (from Source Code).
