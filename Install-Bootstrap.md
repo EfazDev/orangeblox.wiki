@@ -26,9 +26,7 @@ To install Python, go to https://python.org/downloads/ and then download Python.
 ## Extract ZIP File
 Let's extract all files into a new folder! For macOS, you would just open the ZIP file using Archive Utility and it would automatically unzip the folder. For Windows, open the ZIP file, look for a Extract All button and then complete extraction into a new folder!
 > [!IMPORTANT]
-> It is important that you also follow this instruction!!
-> [!IMPORTANT]
-> If you see only a folder named orangeblox-main, open it since that's where most the actual files are.
+> It is important that you also follow this instruction!! If you see only a folder named orangeblox-main, open it since that's where most the actual files are.
 
 ## Let's Install Now!
 Now, if you're now ready, you may run Install.py! Complete the installation process by answering the questions by typing `y` or `n`! Thank you for installing OrangeBlox!
