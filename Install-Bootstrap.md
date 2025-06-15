@@ -21,7 +21,11 @@ To install Python, go to https://python.org/downloads/ and then download Python.
 
 ## Anti-Virus Information
 > [!IMPORTANT]
-> OrangeBlox is a safe Windows/macOS program and won't harm your Roblox account. However, pyinstaller has some issues where apps created contain false positives detecting from anti-virus software. For example, Windows Defender may detect the bootstrap with Win32/Wacapew.C!ml. You may need to authorize the app through your anti-virus or build the app directly in order to allow use.
+> OrangeBlox is a safe Windows/macOS program and won't harm your Roblox account. However, compilers like Nuitka and pyinstaller may have some issues where apps created contain false positives from anti-virus software. For example, Windows Defender may detect the bootstrap with Win32/Wacapew.C!ml. In order to prevent this, you may need to authorize the app through your anti-virus or build the app directly.
+
+## Python 3.14 Beta Support
+> [!IMPORTANT]
+> OrangeBlox is somewhat compatible with beta versions of Python such as Python 3.14. However, Pypi packages such as pyobjc, Nuitka/pyinstaller, psutil and plyer will all need to support the Python beta in order to work with OrangeBlox. Using beta versions of Python is only recommended for developers that know what they're doing and is not recommended for public use.
 
 ## Extract ZIP File
 Let's extract all files into a new folder! For macOS, you would just open the ZIP file using Archive Utility and it would automatically unzip the folder. For Windows, open the ZIP file, look for a Extract All button and then complete extraction into a new folder!
