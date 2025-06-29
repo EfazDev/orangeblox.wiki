@@ -132,7 +132,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | getIfRobloxIsOpen | Get if the Roblox client is open [Available in v1.3.0+] | 1 [Warning] |
 | getMainConfiguration | View your bootstrap configuration file [Available in v2.0.1+] | 1 [Warning] |
 | setMainConfiguration | Set your bootstrap configuration within executable [Available in v2.0.1+] | 2 [Caution] |
-| saveMainConfiguration | Edit and save your bootstrap configuration file [Available in v2.0.1+] | 2 [Caution] |
+| saveMainConfiguration | Edit and save your bootstrap configuration file [Available in v2.0.1+] | 3 [Dangerous] |
 | getFastFlagConfiguration | Get and view your Roblox client flags [Available in v1.3.0+] | 1 [Warning] |
 | setFastFlagConfiguration | Change your Roblox client flags [Available in v1.3.0+] | 2 [Caution] |
 | saveFastFlagConfiguration | Change your Roblox client flags (with saving) [Available in v1.3.0+] | 2 [Caution] |
