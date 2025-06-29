@@ -133,9 +133,9 @@ These permissions are for allowing requirements from the bootstrap while letting
 | getMainConfiguration | View your bootstrap configuration file [Available in v2.0.1+] | 1 [Warning] |
 | setMainConfiguration | Set your bootstrap configuration within executable [Available in v2.0.1+] | 2 [Caution] |
 | saveMainConfiguration | Edit and save your bootstrap configuration file [Available in v2.0.1+] | 2 [Caution] |
-| getFastFlagConfiguration | View your bootstrap configuration file [Available in v1.3.0+, **Expiring in v2.5.0**] | 1 [Warning] |
-| setFastFlagConfiguration | Set your bootstrap configuration within executable [Available in v1.3.0+, **Expiring in v2.5.0**] | 2 [Caution] |
-| saveFastFlagConfiguration | Edit and save your bootstrap configuration file [Available in v1.3.0+, **Expiring in v2.5.0**] | 2 [Caution] |
+| getFastFlagConfiguration | Get and view your Roblox client flags [Available in v1.3.0+] | 1 [Warning] |
+| setFastFlagConfiguration | Change your Roblox client flags [Available in v1.3.0+] | 2 [Caution] |
+| saveFastFlagConfiguration | Change your Roblox client flags (with saving) [Available in v1.3.0+] | 2 [Caution] |
 | getLatestRobloxPid | Get the current latest Roblox window's PID [Available in v1.3.0+] | 1 [Warning] |
 | getOpenedRobloxPids | Get all the currently opened Roblox PIDs [Available in v1.4.5+] | 1 [Warning] |
 | changeRobloxWindowSizeAndPosition | Change the Roblox Window Size and Position [Available in v1.4.6+] | 2 [Caution] |
@@ -733,7 +733,7 @@ These are functions that can be used to get or save settings such as Configurati
 #### OrangeAPI.getMainConfiguration()
 Permission: getMainConfiguration<br>
 Level: 1 [Warning]<br>
-This gets the current user's FastFlagConfiguration data.
+Get the current user's bootstrap configuration data.
 
 > [!IMPORTANT]
 > This function is only available in OrangeAPI v2.0.1+
@@ -744,84 +744,69 @@ This gets the current user's FastFlagConfiguration data.
 | Keys |
 | --- |
 | EFlagDiscordWebhookURL |
+| EFlagRobloxLinkShortcuts |
 
 ```python 
-fflag_configuration = OrangeAPI.getFastFlagConfiguration()
-print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
+main_config = OrangeAPI.getMainConfiguration()
+print(main_config) # --> {"EFlagBlahBlah": True}
 ```
 
 #### OrangeAPI.setMainConfiguration(configuration: dict, full: bool=False)
 Permission: setMainConfiguration<br>
 Level: 2 [Caution]<br>
-This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+Set the current user's bootstrap configuration data in the CURRENT running bootstrap window. This will not affect the Configuration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!IMPORTANT]
 > This function is only available in OrangeAPI v2.0.1+
 
 ```python 
-response = OrangeAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+response = OrangeAPI.setMainConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
 ```
 
 #### OrangeAPI.saveMainConfiguration(configuration: dict, full: bool=False)
 Permission: saveMainConfiguration<br>
-Level: 2 [Caution]<br>
-This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+Level: 3 [Dangerous]<br>
+Set the current user's bootstrap configuration data through the current window AND the Configuration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!IMPORTANT]
 > This function is only available in OrangeAPI v2.0.1+
 
 > [!WARNING]
-> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
+> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed!
 
 ```python 
-response = OrangeAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+response = OrangeAPI.saveMainConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
 ```
 
 #### OrangeAPI.getFastFlagConfiguration()
 Permission: getFastFlagConfiguration<br>
 Level: 1 [Warning]<br>
-This gets the current user's FastFlagConfiguration data.
-
-> [!IMPORTANT]
-> The following keys below are not shown due to security:
-
-| Keys |
-| --- |
-| EFlagDiscordWebhookURL |
-
-> [!WARNING]
-> In OrangeBlox v2.5.0, this function will be removed as replaced of getMainConfiguration.
+Get the current user's Roblox Player or Studio flags.
 
 ```python 
-fflag_configuration = OrangeAPI.getFastFlagConfiguration()
-print(fflag_configuration) # --> {"EFlagBlahBlah": True, "FFlagBlahBlah": "something"}
+fflag_config = OrangeAPI.getFastFlagConfiguration()
+print(fflag_config) # --> {"FFlagBlahBlah": "something"}
 ```
 
 #### OrangeAPI.setFastFlagConfiguration(configuration: dict, full: bool=False)
 Permission: setFastFlagConfiguration<br>
 Level: 2 [Caution]<br>
-This sets the current user's FastFlagConfiguration data in the CURRENT running bootstrap window. This will not affect the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
-
-> [!WARNING]
-> In OrangeBlox v2.5.0, this function will be removed as replaced of setMainConfiguration.
+Set the current user's Roblox Player or Studio flags.
 
 ```python 
-response = OrangeAPI.setFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+response = OrangeAPI.setFastFlagConfiguration({"FFlagFlag": True}, False) # -> Response class
 ```
 
 #### OrangeAPI.saveFastFlagConfiguration(configuration: dict, full: bool=False)
 Permission: saveFastFlagConfiguration<br>
 Level: 2 [Caution]<br>
-This sets the current user's FastFlagConfiguration data through the current window AND the FastFlagConfiguration.json file. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
+Set the current user's Roblox Player or Studio flags and save it into Configuration.json. The full argument means it will overwrite the full configuration if true, it will not manually add keys one at a time
 
 > [!WARNING]
-> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed! For security, EFlags keys are not able to be saved and are ignored when tried.
-
-> [!WARNING]
-> In OrangeBlox v2.5.0, this function will be removed as replaced of saveMainConfiguration.
+> Unless the user has recovery tools, data overwritten by this function is non-recoverable. Therefore, please check your code and make validation checks if needed!
 
 ```python 
-response = OrangeAPI.saveFastFlagConfiguration({"EFlagDiscordWebhookRobloxAppStart": True}, False) # -> Response class
+response = OrangeAPI.saveFastFlagConfiguration({"FFlagFlag": True}, False) # -> Response class
 ```
 
 #### OrangeAPI.getConfiguration(name="*")
