@@ -72,9 +72,9 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameLog | Detect when a new normal log was made from a game | `str - Any` | 2 [Caution] |
 | onGameWarning | Detect when a new warning log was made from a game | `str - Any` | 2 [Caution] |
 | onGameError | Detect when a new error log was made from a game | `str - Any` | 2 [Caution] |
-| onSaveRobloxChannel | Detect when Roblox has saved the client channel [v2.1.5+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
-| onUserLogin | Detect when the user is logged on the client [v2.1.5+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
-| onWebSocketFailing | Detect when the Roblox websocket is beginning to fail [v2.1.5+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
+| onSaveRobloxChannel | Detect when Roblox has saved the client channel [v2.2.0+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
+| onUserLogin | Detect when the user is logged on the client [v2.2.0+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
+| onWebSocketFailing | Detect when the Roblox websocket is beginning to fail [v2.2.0+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
 | onPlayTestStart [STUDIO ONLY] | Allow detecting when you started a playtest | `dict - {"jobId": "00000000-0000-0000-0000-000000000000", "placeId": 0, "ip": "123.45.67.89"}` | 0 [Normal] |
 | onStudioLoginSuccess [STUDIO ONLY] | Allow detecting when you have logged into studio successfully | `str - [FLog::StudioKeyEvents] login [end][success]` | 1 [Warning] |
 | onOpeningGame [STUDIO ONLY] | Allow detecting when you loaded a place/document | `dict - {"place_identifier": "/Users/Efaz/Downloads/a.rbxl" or 0}` | 1 [Warning] |
