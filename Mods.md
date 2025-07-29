@@ -72,9 +72,9 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameLog | Detect when a new normal log was made from a game | `str - Any` | 2 [Caution] |
 | onGameWarning | Detect when a new warning log was made from a game | `str - Any` | 2 [Caution] |
 | onGameError | Detect when a new error log was made from a game | `str - Any` | 2 [Caution] |
-| onSaveRobloxChannel | Detect when Roblox has saved the client channel [v2.2.0+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
-| onUserLogin | Detect when the user is logged on the client [v2.2.0+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
-| onWebSocketFailing | Detect when the Roblox websocket is beginning to fail [v2.2.0+] | `str - [FLog::Output] LoadClientSettingsFromLocal` | 1 [Warning] |
+| onSaveRobloxChannel | Detect when Roblox has saved the client channel [v2.2.0+] | `dict - {"channel": "LIVE", "name": "com.roblox.RobloxPlayer", "baseUrl": "www.roblox.com"}` | 1 [Warning] |
+| onUserLogin | Detect when the user is logged on the client [v2.2.0+] | `None` | 1 [Warning] |
+| onWebSocketFailing | Detect when the Roblox websocket is beginning to fail [v2.2.0+] | `dict - {"id": 1, "err_message_1": "Error message 1", "err_message_2": "Error message 2"}` | 1 [Warning] |
 | onPlayTestStart [STUDIO ONLY] | Allow detecting when you started a playtest | `dict - {"jobId": "00000000-0000-0000-0000-000000000000", "placeId": 0, "ip": "123.45.67.89"}` | 0 [Normal] |
 | onStudioLoginSuccess [STUDIO ONLY] | Allow detecting when you have logged into studio successfully | `str - [FLog::StudioKeyEvents] login [end][success]` | 1 [Warning] |
 | onOpeningGame [STUDIO ONLY] | Allow detecting when you loaded a place/document | `dict - {"place_identifier": "/Users/Efaz/Downloads/a.rbxl" or 0}` | 1 [Warning] |
@@ -259,7 +259,7 @@ This is the response class used after using the unzipFile function.
 ### Bootstrap Information/Controls
 These are functions that can be used to fetch information about the bootstrap such as OS, bootstrap version or send requests such as sending a notification or Discord Webhook notification.
 
-#### OrangeAPI.getPlatform(static=False)
+#### OrangeAPI.getPlatform(static: bool=False)
 Get the current running platform name. It may return Windows, macOS or Linux for when static is disabled. If it enabled, it will return platform.system()
 ```python 
 platform = OrangeAPI.getPlatform(static=False)
@@ -356,7 +356,7 @@ supported = OrangeAPI.getIfBootstrapSupported("2.0.1") # -> True
 not_supported = OrangeAPI.getIfBootstrapSupported("3.0.0") # -> False
 ```
 
-#### OrangeAPI.requestInput(question, prompt: str="> ")
+#### OrangeAPI.requestInput(question: str, prompt: str="> ")
 Request an input from the user with a question [Takes effect if Roblox is not launched.]
 
 > [!IMPORTANT]
@@ -383,7 +383,7 @@ Get if the user launched Roblox Studio
 studio_mode = OrangeAPI.getStudioMode() # -> True
 ```
 
-#### OrangeAPI.displayNotification(title="Mod Script", message="A mod script message!")
+#### OrangeAPI.displayNotification(title: str="Mod Script", message: str="A mod script message!")
 Permission: displayNotification<br>
 Level: 1 [Warning]<br>
 This sends a notification through the bootstrap into the current user's computer depending on the OS.
@@ -512,7 +512,7 @@ delete_request = OrangeAPI.deleteRequest("https://api.efaz.dev/api/hello/bye").j
 ### Roblox Information
 These are functions that can be used to fetch information about Roblox such as versions and installation folder paths.
 
-#### OrangeAPI.getRobloxLogFolderSize(static=False)
+#### OrangeAPI.getRobloxLogFolderSize(static: bool=False)
 Permission: getRobloxLogFolderSize<br>
 Level: 0 [Normal]<br>
 Get the current size of the Roblox Logs folder. If static mode is enabled, it will return the size of the Logs folder in bytes. Idk why would this be useful lol.
@@ -522,7 +522,7 @@ roblox_logs_size = OrangeAPI.getRobloxLogFolderSize() # -> "1 KB"
 roblox_logs_size_static = OrangeAPI.getRobloxLogFolderSize(static=True) # -> 1000
 ```
 
-#### OrangeAPI.getLatestRobloxVersion(channel="LIVE")
+#### OrangeAPI.getLatestRobloxVersion(channel: str="LIVE")
 Permission: getLatestRobloxVersion<br>
 Level: 0 [Normal]<br>
 This pings the Roblox servers to get what's the latest Roblox version in a channel.
@@ -595,7 +595,7 @@ This gets where Roblox is installed at. This may change between versions or oper
 current_roblox_location = OrangeAPI.getRobloxInstallFolder() # -> "/Applications/Roblox.app/"
 ```
 
-#### OrangeAPI.getIfRobloxIsOpen(pid="")
+#### OrangeAPI.getIfRobloxIsOpen(pid: str="")
 Permission: getIfRobloxIsOpen<br>
 Level: 1 [Warning]<br>
 This gets if Roblox is currently open using the following PID provided if got or using the latest open Roblox window.
@@ -809,7 +809,7 @@ Set the current user's Roblox Player or Studio flags and save it into Configurat
 response = OrangeAPI.saveFastFlagConfiguration({"FFlagFlag": True}, False) # -> Response class
 ```
 
-#### OrangeAPI.getConfiguration(name="*")
+#### OrangeAPI.getConfiguration(name: str="*")
 Get all configurations from name "*" or one configuration from name if existing.
 
 ```python 
@@ -818,7 +818,7 @@ existing_configuration = OrangeAPI.getConfiguration("existing") # -> "Woah"
 non_existing_configuration = OrangeAPI.getConfiguration("non_existing") # -> None
 ```
 
-#### OrangeAPI.setConfiguration(name="*", data=None)
+#### OrangeAPI.setConfiguration(name: str="*", data: typing.Union[None, str, dict, bool, int, float, list]=None)
 Set a configuration in a name. Values must be usable in a JSON format. If the name is a "*", the data provided must be in a dictionary like `{"existing": "Woah"}` for example.
 
 > [!IMPORTANT]
