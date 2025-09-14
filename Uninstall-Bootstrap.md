@@ -15,7 +15,7 @@ Finder (macOS):<br>
 `/Applications/OrangeBlox.app/`<br>
 `/Applications/EfazRobloxBootstrap.app/`<br>
 `/Applications/Play Roblox.app/`
-`/Applications/Run Studio.app/`
+`/Applications/Run Studio.app/`<br>
 `~/Library/OrangeBlox`
 
 File Explorer (Windows):<br>
