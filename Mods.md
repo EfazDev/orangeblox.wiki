@@ -93,6 +93,7 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onNewStudioLaunching [STUDIO ONLY] | Allow detecting when a new Roblox Studio window is created | `str - [FLog::StudioKeyEvents] launching new studio instance` | 1 [Warning] |
 | onGameLoaded [STUDIO ONLY] | Detect when the Roblox Studio game fully loads | `str - [telemetryLog] TaskNames: OpenPlaceSuccess` | 1 [Warning] |
 | onLostConnection [STUDIO ONLY] | Detect when you disconnect from a Roblox Studio Team Create session | `str - [FLog::TeamCreateManager] Disconnected due to Lost connection to the game server, please reconnect` | 1 [Warning] |
+| onJoiningTeam [STUDIO ONLY] | Detect when you are joining a Roblox Studio Team Create session | `dict - {"placeId": int, "jobId": str, "ip": str, "port": str}` | 1 [Warning] |
 
 If it says ".." for the data providing, it means it would be too long but gives point out anyway.
 In order to add an event into your script, you must create a defintion/function in your script. Make sure it's discoverable as a module!
@@ -412,6 +413,42 @@ mods = OrangeAPI.generateModsManifest() # ->
 #         "python_modules": ["requests"]
 #     }
 # ]
+```
+
+#### OrangeAPI.getIfModIsEnabled(mod_name: str)
+Permission: getIfModIsEnabled<br>
+Level: 1 [Warning]<br>
+Get if a mod is currently enabled or not!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.3.0+
+
+```python 
+response = OrangeAPI.getIfModIsEnabled("EfazDev Mod!") # -> True
+```
+
+#### OrangeAPI.enableMod(mod_name: str)
+Permission: enableMod<br>
+Level: 2 [Caution]<br>
+Enable a currently installed mod that hasn't been enabled yet!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.3.0+
+
+```python 
+response = OrangeAPI.enableMod("EfazDev Mod!") # -> Response
+```
+
+#### OrangeAPI.disableMod(mod_name: str)
+Permission: disableMod<br>
+Level: 1 [Warning]<br>
+Disable a currently installed mod that is enabled!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.3.0+
+
+```python 
+response = OrangeAPI.disableMod("EfazDev Mod!") # -> Response
 ```
 
 #### OrangeAPI.sendBloxstrapRPC(command: str="SetRichPresence", data: Union[OrangeAPI.BloxstrapRichPresence, dict, str]={}, disableWebhook=True)
