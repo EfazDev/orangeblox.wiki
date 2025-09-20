@@ -164,18 +164,20 @@ This flag is used to enable showing your username on your Discord RPC when hover
 Type: bool <br>
 This flag is used to enable Bloxstrap SDK support for OrangeBlox.
 
-## EFlagAllowBloxstrapSDK
+## EFlagAllowBloxstrapStudioSDK
 Type: bool <br>
-This flag is used to enable Bloxstrap SDK support for OrangeBlox.
+This flag is used to enable Bloxstrap SDK support in Roblox Studio.
 
-## EFlagAllowBloxstrapSDK
+## EFlagAllowPrivateServerJoining
 Type: bool <br>
-This flag is used to enable Bloxstrap SDK support for OrangeBlox.
+This flag is used to enable the ability of users to join your private servers using Discord RPC.
 
-## EFlagAllowBloxstrapSDK
+## EFlagUseDiscordWebhook
 Type: bool <br>
-This flag is used to enable Bloxstrap SDK support for OrangeBlox.
+This flag is used to enable using Discord Webhooks with OrangeBlox.
 
-## EFlagAllowBloxstrapSDK
-Type: bool <br>
-This flag is used to enable Bloxstrap SDK support for OrangeBlox.
+## EFlagDiscordWebhookURL
+Type: str <br>
+This flag is used to specify which Discord webhook to use.
+
+## More coming soon!
