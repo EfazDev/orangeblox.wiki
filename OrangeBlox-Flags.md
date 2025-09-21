@@ -1,183 +1,75 @@
 OrangeBlox flags are the configuration system that is used from OrangeBlox and originally started back in the start of Efaz's Roblox Bootstrap v1.0.0. A lot of changes of happened and this guide will give more details to tell which flag tells which. It's useful if you want to set up a configuration for OrangeBlox and loading it through Sync from Configuration.
 
-## EFlagRobloxPlayerFlags
-Type: dict[str, Any] <br>
-This is the FFlags that are used and added when launching the Roblox Player.
+| Flag Name | Type | Description |
+|-----------|------|-------------|
+| **EFlagRobloxPlayerFlags** | `dict[str, Any]` | FFlags used and added when launching the Roblox Player. |
+| **EFlagRobloxStudioFlags** | `dict[str, Any]` | FFlags used and added when launching the Roblox Studio. |
+| **EFlagDisableAutosaveToInstallation** | `bool` | Disables autosaving to installation folders. |
+| **EFlagOrangeBloxSyncDir** | `str` | Sets your installation folder path for OrangeBlox to recognize. |
+| **EFlagBootstrapRobloxInstallFolderName** | `str` | Names the Roblox Player Installation Folder on Windows. |
+| **EFlagBootstrapRobloxStudioInstallFolderName** | `str` | Names the Roblox Studio Installation Folder on Windows. |
+| **EFlagRebuildClangAppFromSourceDuringUpdates** | `bool` | Rebuild Clang apps from source code during updates. |
+| **EFlagRebuildPyinstallerAppFromSourceDuringUpdates** | `bool` | Rebuild Pyinstaller apps from source code during updates. |
+| **EFlagRebuildNuitkaAppFromSourceDuringUpdates** | `bool` | Rebuild Nuitka apps from source code during updates. |
+| **EFlagInstallEfazDevECCCertificates** | `bool` | Installs EfazDev ECC Certificates to Trusted Root of Local User. |
+| **EFlagDisableDeleteOtherOSApps** | `bool` | Prevents deleting other OS apps to save space in the installation folder. |
+| **EFlagAvailableInstalledDirectories** | `dict[str, str]` | Identifies directories OrangeBlox is installed to (no effect otherwise). |
+| **EFlagDisableURLSchemeInstall** | `bool` | Disables URL Schemes between OrangeBlox and Roblox Clients. |
+| **EFlagDisableShortcutsInstall** | `bool` | Disables creating shortcuts for OrangeBlox on Windows. |
+| **EFlagUpdatesAuthorizationKey** | `str` | Authorization key for update access on a server. |
+| **EFlagEnableDebugMode** | `bool` | Enables Debug Mode in OrangeBlox. |
+| **EFlagEnabledMods** | `dict[str, dict[str, Any]]` | Stores Mod configurations (enabled mods and hashes). |
+| **EFlagMakeMainBootstrapLogFiles** | `bool` | Enables making logs for OrangeBlox. |
+| **EFlagCompletedTutorial** | `bool` | Determines if tutorial was completed at start. |
+| **EFlagVerifyRobloxHashAfterInstall** | `bool` | Enables checking Roblox file hashes when installing. |
+| **EFlagEnableDuplicationOfClients** | `bool` | Enables multi-instancing of Roblox Player. |
+| **EFlagAllowActivityTracking** | `bool` | Enables activity tracking in OrangeBlox. |
+| **EFlagDisableFastFlagInstallAccess** | `bool` | Disables editing via FFlag Installer. |
+| **EFlagBootstrapUpdateServer** | `str` | Specifies which update server to use for OrangeBlox. |
+| **EFlagRobloxStudioEnabled** | `bool` | Enables Roblox Studio with OrangeBlox. |
+| **EFlagRemoveRobloxAppDockShortcut** | `bool` | Removes Roblox app dock in macOS (mostly obsolete). |
+| **EFlagFreshCopyRoblox** | `bool` | Installs a fresh copy of Roblox every launch. |
+| **EFlagRobloxPlayerArguments** | `str` | Arguments passed to Roblox Player when launched. |
+| **EFlagRobloxStudioArguments** | `str` | Arguments passed to Roblox Studio when launched. |
+| **EFlagRobloxUnfriendCheckEnabled** | `bool` | Enables Unfriend Checks. |
+| **EFlagRobloxUnfriendCheckUserID** | `int` | Roblox user ID for Unfriend Checks. |
+| **EFlagEnableSkipModificationMode** | `bool` | Pushes installing Mods into separate thread and runs Roblox almost immediately. |
+| **EFlagDisableRobloxReinstallNeededChecks** | `bool` | Disables Roblox reinstall check (if Roblox fails within 5s). |
+| **EFlagEnableMultiAutoReconnect** | `bool` | Enables Auto-connecting to Roblox games in Multi-Instance mode. |
+| **EFlagNotifyServerLocation** | `bool` | Notifies server location of the Roblox server you're connecting to. |
+| **EFlagEnableDiscordRPC** | `bool` | Enables Discord RPC. |
+| **EFlagEnableDiscordRPCJoining** | `bool` | Allows players to join via Discord RPC. |
+| **EFlagShowUserProfilePictureInsteadOfLogo** | `bool` | Shows profile picture in Discord RPC. |
+| **EFlagShowUsernameInSmallImage** | `bool` | Shows username in small image hover on Discord RPC. |
+| **EFlagAllowBloxstrapSDK** | `bool` | Enables Bloxstrap SDK support in OrangeBlox. |
+| **EFlagAllowBloxstrapStudioSDK** | `bool` | Enables Bloxstrap SDK support in Roblox Studio. |
+| **EFlagAllowPrivateServerJoining** | `bool` | Allows joining private servers via Discord RPC. |
+| **EFlagUseDiscordWebhook** | `bool` | Enables Discord Webhook integration. |
+| **EFlagDiscordWebhookURL** | `str` | Specifies which Discord webhook to use. |
 
-## EFlagRobloxStudioFlags
-Type: dict[str, Any] <br>
-This is the FFlags that are used and added when launching the Roblox Studio.
+## How to add custom configurations
 
-## EFlagDisableAutosaveToInstallation
-Type: bool <br>
-This flag is used to disable autosaving to installation folders.
+### Installation Folder Method (Post-Install)
+Installation Folder Method is more useful for installations of OrangeBlox that are already installed. Of course, this will require the Installation folder to be existing and allowed to be stored during installation. If you didn't do that, create an Installation Folder using OrangeBlox Installer Options.
 
-## EFlagOrangeBloxSyncDir
-Type: str <br>
-This flag is used to set your installation folder path for OrangeBlox to recognize.
+1. Go to Settings
+2. Save Current Configuration using `Sync to Configuration`
+3. Go to your installation folder (the folder that was used to install OrangeBlox)
+4. Open the Configuration.json file using a certain editor like VS Code, Notepad, etc.
+5. Following the JSON syntax, add/remove the configurations you need
+6. Save the Configuration file
+7. Go back to OrangeBlox and to the Settings Menu
+8. Sync the configuration using `Sync from Configuration`
+9. Confirm and restart OrangeBlox to fully stablize changes.
+10. Done!
 
-## EFlagBootstrapRobloxInstallFolderName
-Type: str <br>
-This flag is used to name the Roblox Player Installation Folder on Windows.
+### Install Method (Pre-Install)
+Install Method is more better for computers that are to install OrangeBlox but still contain configurations based on certain set-ups
+1. Go to the Installation Folder
+2. Open the Configuration.json file using a certain editor like VS Code, Notepad, etc.
+3. Following the JSON syntax, add/remove the configurations you need
+4. Save the Configuration file
+5. Install OrangeBlox regularly with the Install.py file!
+6. Done!
 
-## EFlagBootstrapRobloxStudioInstallFolderName
-Type: str <br>
-This flag is used to name the Roblox Studio Installation Folder on Windows.
-
-## EFlagRebuildClangAppFromSourceDuringUpdates
-Type: bool <br>
-This flag is used to identify if it should rebuild Clang apps from source code during updates.
-
-## EFlagRebuildPyinstallerAppFromSourceDuringUpdates
-Type: bool <br>
-This flag is used to identify if it should rebuild Pyinstaller apps from source code during updates.
-
-## EFlagRebuildNuitkaAppFromSourceDuringUpdates
-Type: bool <br>
-This flag is used to identify if it should rebuild Nuitka apps from source code during updates.
-
-## EFlagInstallEfazDevECCCertificates
-Type: bool <br>
-This flag is used to identify if it should install EfazDev ECC Certificates to Trusted Root of Local User.
-
-## EFlagDisableDeleteOtherOSApps
-Type: bool <br>
-This flag is used to identify if it should delete other OS apps to save space in the Installation folder.
-
-## EFlagAvailableInstalledDirectories
-Type: dict[str, str] <br>
-This flag is used to identify which directories OrangeBlox is installed to. This flag does not bring any effect on OrangeBlox.
-
-## EFlagDisableURLSchemeInstall
-Type: bool <br>
-This flag is used to disable URL Schemes between OrangeBlox and Roblox Clients.
-
-## EFlagDisableShortcutsInstall
-Type: bool <br>
-This flag is used to disable making shortcuts for OrangeBlox on Windows.
-
-## EFlagUpdatesAuthorizationKey
-Type: str <br>
-This flag is used to give an authorization key to give update access for a certain server.
-
-## EFlagEnableDebugMode
-Type: bool <br>
-This flag is used to enable Debug Mode on OrangeBlox.
-
-## EFlagEnabledMods
-Type: dict[str, dict[str, Any]] <br>
-This flag is used to store Mod configurations such as enabled mods and hashes.
-
-## EFlagMakeMainBootstrapLogFiles
-Type: bool <br>
-This flag is used to enable making logs for OrangeBlox.
-
-## EFlagCompletedTutorial
-Type: bool <br>
-This flag is used to determine if you have completed the tutorial at start.
-
-## EFlagVerifyRobloxHashAfterInstall
-Type: bool <br>
-This flag is used to enable checking hashes on Roblox files when installing.
-
-## EFlagEnableDuplicationOfClients
-Type: bool <br>
-This flag is used to enable multi-instancing of Roblox Player with OrangeBlox.
-
-## EFlagAllowActivityTracking
-Type: bool <br>
-This flag is used to enable activity tracking with OrangeBlox.
-
-## EFlagDisableFastFlagInstallAccess
-Type: bool <br>
-This flag is used to disable access to editing using FFlag Installer.
-
-## EFlagBootstrapUpdateServer
-Type: str <br>
-This flag is used to specify which update server to use for OrangeBlox.
-
-## EFlagRobloxStudioEnabled
-Type: bool <br>
-This flag is used to enable Roblox Studio with OrangeBlox.
-
-## EFlagRemoveRobloxAppDockShortcut
-Type: bool <br>
-This flag is used to remove the Roblox app dock in macOS. This is not needed much anymore since Vanilla Roblox support was removed.
-
-## EFlagFreshCopyRoblox
-Type: bool <br>
-This flag is used to enable installing a fresh copy of Roblox every launch.
-
-## EFlagRobloxPlayerArguments
-Type: str <br>
-This flag is used to give arguments to Roblox Player when launched.
-
-## EFlagRobloxStudioArguments
-Type: str <br>
-This flag is used to give arguments to Roblox Studio when launched.
-
-## EFlagRobloxUnfriendCheckEnabled
-Type: bool <br>
-This flag is used to enable Unfriend Checks.
-
-## EFlagRobloxUnfriendCheckUserID
-Type: int <br>
-This flag is used for which Roblox user to check friends on.
-
-## EFlagEnableSkipModificationMode
-Type: bool <br>
-This flag is used to enable Skip Modification Mode of which it pushes installing Mods into a separate thread and run Roblox almost immediately.
-
-## EFlagDisableRobloxReinstallNeededChecks
-Type: bool <br>
-This flag is used to disable Roblox Reinstall Needed Checks of which if Roblox doesn't launch in the first 5 seconds, it would reinstall Roblox.
-
-## EFlagEnableMultiAutoReconnect
-Type: bool <br>
-This flag is used to enable Auto-connecting to Roblox games in Multi-Instance mode.
-
-## EFlagNotifyServerLocation
-Type: bool <br>
-This flag is used to enable notifying you of the server location of the Roblox server you're trying to connect to.
-
-## EFlagVerifyRobloxHashAfterInstall
-Type: bool <br>
-This flag is used to enable checking hashes on Roblox files when installing.
-
-## EFlagEnableDiscordRPC
-Type: bool <br>
-This flag is used to enable Discord RPC.
-
-## EFlagEnableDiscordRPCJoining
-Type: bool <br>
-This flag is used to enable the ability for players to join you through your Discord RPC.
-
-## EFlagShowUserProfilePictureInsteadOfLogo
-Type: bool <br>
-This flag is used to enable showing your profile picture on your Discord RPC.
-
-## EFlagShowUsernameInSmallImage
-Type: bool <br>
-This flag is used to enable showing your username on your Discord RPC when hovering the small image.
-
-## EFlagAllowBloxstrapSDK
-Type: bool <br>
-This flag is used to enable Bloxstrap SDK support for OrangeBlox.
-
-## EFlagAllowBloxstrapStudioSDK
-Type: bool <br>
-This flag is used to enable Bloxstrap SDK support in Roblox Studio.
-
-## EFlagAllowPrivateServerJoining
-Type: bool <br>
-This flag is used to enable the ability of users to join your private servers using Discord RPC.
-
-## EFlagUseDiscordWebhook
-Type: bool <br>
-This flag is used to enable using Discord Webhooks with OrangeBlox.
-
-## EFlagDiscordWebhookURL
-Type: str <br>
-This flag is used to specify which Discord webhook to use.
-
-## More coming soon!
+## Adding more to list soon!
