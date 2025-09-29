@@ -865,6 +865,36 @@ Set a configuration in a name. Values must be usable in a JSON format. If the na
 response = OrangeAPI.setConfiguration("existing", "Woah") # -> Response
 ```
 
+#### OrangeAPI.getVersion()
+Get the version of mod script from Manifest file!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.3.1+
+
+```python 
+current_version = OrangeAPI.getVersion() # -> "1.0.0"
+```
+
+#### OrangeAPI.getName()
+Get the name of mod script from Manifest file!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.3.1+
+
+```python 
+mod_script_name = OrangeAPI.getName() # -> "Template Mod!"
+```
+
+#### OrangeAPI.getModScriptId()
+Get the id of mod script used!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.3.1+
+
+```python 
+mod_script_id = OrangeAPI.getModScriptId() # -> "Template"
+```
+
 ### Printing/Logging
 These are functions that can be used to print messages through the main console.
 
