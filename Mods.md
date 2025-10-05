@@ -189,7 +189,7 @@ Some functions are taken controlled or removed by the bootstrap in order to ensu
 The OrangeAPI is an API that Mod Scripts can use for getting or setting data from the bootstrap such as FastFlagConfiguration data, store configurations, set a Discord presence using the BloxstrapRPC and more! It is automatically added as an variable during runtime as "OrangeAPI" For Visual Studio Code users, you may use the following line of code to get a reference! [You must have it opened to the OrangeBlox folder where it contains Main.py, RobloxFastFlagInstaller.py, etc.]
 
 > [!IMPORTANT]
-> OrangeAPI is only supported on OrangeBlox v2.0.0+. Any other versions like Efaz's Roblox Bootstrap v1.5.9 or below is unable to use this API. Please use the Efaz's Roblox Bootstrap API in order to support Efaz's Roblox Bootstrap v1.3.0-v1.5.9.
+> OrangeAPI is only supported on OrangeBlox v2.0.0+. Any other versions like Efaz's Roblox Bootstrap v1.5.9 or below is unable to use this API. Please use the Efaz's Roblox Bootstrap API in order to support Efaz's Roblox Bootstrap v1.3.0-v1.5.9. However, the API will no longer be supported by OrangeBlox in v2.4.0+ (in which mod scripts will automatically transform to OrangeAPI)
 
 ```python 
 import OrangeAPI as orange; OrangeAPI = orange.OrangeAPI()
