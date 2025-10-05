@@ -10,8 +10,8 @@ Manifest.json is a JSON file used for data that can be determined by the bootstr
 | mod_script | This is a boolean that defines if your mod uses a Mod Script or not. | bool | `true` |
 | mod_script_requirements | This is a list of requirements your mod script needs permission for such as functions for the OrangeAPI. Some may be automatically added. | list | `["onGameDisconnected", "sendBloxstrapRPC"]` |
 | needed_python_modules | This is a list of python modules that are needed and are available to all users using pip. | list | `["requests"]` |
-| mod_script_supports | This defines the Efaz's Roblox Bootstrap version that the mod script supports. [Only available in v1.4.0+] | str | `"1.3.0"` |
-| mod_script_end_support | This defines the last Efaz's Roblox Bootstrap version that the mod script supports. [Only available in v1.4.1+] | str | `"1.4.1"` |
+| mod_script_supports | This defines the OrangeBlox version that the mod script supports. [Only available in v1.4.0+] | str | `"1.3.0"` |
+| mod_script_end_support | This defines the last OrangeBlox version that the mod script supports. [Only available in v1.4.1+] | str | `"1.4.1"` |
 | mod_script_end_support_reasoning | This defines why that the mod script end supports that version. [Only available in v1.4.1+] | str | `"The extension is now integrated inside the bootstrap!"` |
 | mod_script_does_not_support_windows | This defines that the mod script does not support Windows. [Only available in v1.4.5+] | bool | `false` |
 | mod_script_does_not_support_macos | This defines that the mod script does not support macOS. [Only available in v1.4.5+] | bool | `false` |
