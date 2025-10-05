@@ -21,9 +21,9 @@ Manifest.json is a JSON file used for data that can be determined by the bootstr
 | list_in_normal_mods | This defines if this mod should be listed on the Normal mods list (only exception will be if the mod was enabled before 2.0.0)! [Only available in v2.0.0+] | bool | `true` |
 
 ## Content/ExtraContent Mods
-If the user has enabled the mod through Mods Manager, the system will add/overwrite contents from inside the Mod directory (excluding ModScript.py, Manifest.json and Configuration) to /Applications/OrangeBlox.app/Contents/Resources/Versions/Roblox.app/Contents/Resources/ for macOS or C:\Users\\???\AppData\Local\OrangeBlox\Versions\version-???\ for Windows.
+If the user has enabled the mod through Mods Manager, the system will add/overwrite contents from inside the Mod directory (excluding ModScript.py, Manifest.json and Configuration) to ~/Library/OrangeBlox/Versions/Roblox.app/Contents/Resources/ for macOS or C:\Users\\???\AppData\Local\OrangeBlox\Versions\???\ for Windows.
 
-```/Applications/OrangeBlox.app/Contents/Resources/Mods/Template/contents/a.png -> /Applications/OrangeBlox.app/Contents/Resources/Versions/Roblox.app/Contents/Resources/contents/a.png```
+```~/Library/OrangeBlox/Mods/Template/contents/a.png -> ~/Library/OrangeBlox/Versions/Roblox.app/Contents/Resources/contents/a.png```
 
 ```{mod_folder}/contents/a.png -> {roblox_app}/contents/a.png```
 
@@ -106,67 +106,103 @@ def onGameJoined(data):
 These permissions are for allowing requirements from the bootstrap while letting the user know about set permission. Here's an another list of permissions that could be used:
 | Key | Description | Level |
 | --- | --- | --- |
-| fastFlagConfiguration | Edit or view your bootstrap configuration file [Automated] | 3 [Dangerous] |
-| configuration | Edit or view your bootstrap configuration file [Automated] | 3 [Dangerous] |
-| editMainExecutable | Edit the main bootstrap executable [Automated] | 4 [Extreme] |
-| editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable [Automated] | 4 [Extreme] |
-| editOrangeAPIExecutable | Edit the editOrangeAPIExecutable executable [Automated] | 4 [Extreme] |
-| editModScript | Edit ModScript.py executable [Automated] | 4 [Extreme] |
-| notifications | Configure or send notifications through Bootstrap [Automated] | 1 [Warning] |
-| configureModModes | Configure your mods [Automated] | 2 [Caution] |
-| configureRobloxBranding | Configure your Roblox client's branding [Automated] | 1 [Warning] |
-| configureRobloxStudioBranding | Configure your Roblox studio's branding [Automated] | 1 [Warning] |
-| importOtherModules | Import outside modules from source [Automated] | 2 [Caution] |
-| runOtherScripts | Run other scripts or commands [Automated] | 2 [Caution] |
-| configureDeathSounds | Configure your death sounds [Automated] | 1 [Warning] |
-| configureCursors | Configure your cursors [Automated] | 1 [Warning] |
-| configureAvatarMaps | Configure your avatar maps [Automated] | 1 [Warning] |
-| generateModsManifest | Get information about all your installed mods [Available in v1.3.0+] | 0 [Normal] |
-| displayNotification | Send notifications through the bootstrap [Available in v1.3.0+] | 1 [Warning] |
-| getRobloxLogFolderSize | Get current size of the Roblox Logs folder [Available in v1.3.0+] | 0 [Normal] |
-| grantFileEditing | Grant permissions to read/edit other files [Available in v1.4.3+] | 3 [Dangerous] |
-| allowAccessingPythonFiles | Allow access to other Python files [Available in v1.4.5+] | 2 [Caution] |
-| sendBloxstrapRPC | Send requests through Bloxstrap RPC [Available in v1.3.0+] | 2 [Caution] |
-| getLatestRobloxVersion | Get the latest Roblox version [Available in v1.3.0+] | 0 [Normal] |
-| getInstalledRobloxVersion | Get the currently installed Roblox version [Available in v1.3.0+] | 1 [Warning] |
-| getRobloxInstallationFolder | Get the Roblox installation folder [Available in v1.3.0+] | 2 [Caution] |
-| getIfRobloxIsOpen | Get if the Roblox client is open [Available in v1.3.0+] | 1 [Warning] |
-| getMainConfiguration | View your bootstrap configuration file [Available in v2.0.1+] | 1 [Warning] |
-| setMainConfiguration | Set your bootstrap configuration within executable [Available in v2.0.1+] | 2 [Caution] |
-| saveMainConfiguration | Edit and save your bootstrap configuration file [Available in v2.0.1+] | 3 [Dangerous] |
-| getFastFlagConfiguration | Get and view your Roblox client flags [Available in v1.3.0+] | 1 [Warning] |
-| setFastFlagConfiguration | Change your Roblox client flags [Available in v1.3.0+] | 2 [Caution] |
-| saveFastFlagConfiguration | Change your Roblox client flags (with saving) [Available in v1.3.0+] | 2 [Caution] |
-| getLatestRobloxPid | Get the current latest Roblox window's PID [Available in v1.3.0+] | 1 [Warning] |
-| getOpenedRobloxPids | Get all the currently opened Roblox PIDs [Available in v1.4.5+] | 1 [Warning] |
-| changeRobloxWindowSizeAndPosition | Change the Roblox Window Size and Position [Available in v1.4.6+] | 2 [Caution] |
-| focusRobloxWindow | Focus the Roblox Window to the top window [Available in v1.4.6+] | 2 [Caution] |
-| setRobloxWindowTitle | Set the Roblox Window Title [Windows Only] [Available in v1.4.6+] | 1 [Warning] |
-| getIfRobloxLaunched | Get if Roblox has launched from the bootstrap [Available in v1.5.0+] | 0 [Normal] |
-| usageOfRobloxFastFlagsInstaller | Allow access to use RobloxFastFlagsInstaller directly [Available in v2.0.0+] | 3 [Dangerous] |
-| getRobloxAppSettings | Get information about the Roblox client such as the logged in user, accessible policies and settings. [Available in v2.0.0+] | 2 [Caution] |
-| sendDiscordWebhookMessage | Send messages through your Discord Webhooks [Available in v2.0.0+] | 1 [Warning] |
-| getLatestOppositeRobloxVersion | Get the latest version of the opposite application (Roblox Player -> Studio, Studio -> Player) [Available in v2.0.0+] | 1 [Warning] |
-| getOppositeInstalledRobloxVersion | Get the current version of the opposite application (Roblox Player -> Studio, Studio -> Player) [Available in v2.0.0+] | 1 [Warning] |
-| setRobloxWindowIcon | Set the Roblox Window Icon [Windows Only] [Available in v2.0.0+] | 1 [Warning] |
-| reprepareRoblox | Receive the ability to restart preparation when Roblox is not opened. [Available in v2.0.0+] | 2 [Caution] |
+| fastFlagConfiguration | Edit or view your bootstrap configuration file [Automated] | 3 (Dangerous) |
+| configuration | Edit or view your bootstrap configuration file [Automated] | 3 (Dangerous) |
+| editMainExecutable | Edit the main bootstrap executable [Automated] | 4 (Extreme) |
+| editRobloxFastFlagInstallerExecutable | Edit the RobloxFastFlagInstaller executable [Automated] | 4 (Extreme) |
+| editOrangeAPIExecutable | Edit the OrangeAPI executable [Automated] | 4 (Extreme) |
+| editModScript | Edit ModScript.py executable [Automated] | 4 (Extreme) |
+| usageOfRobloxFastFlagsInstaller | Allow access to use RobloxFastFlagsInstaller directly [Automated] | 3 (Dangerous) |
+| notifications | Configure or send notifications through Bootstrap [Automated] | 1 (Warning) |
+| configureModModes | Configure your mods [Automated] | 2 (Caution) |
+| configureRobloxBranding | Configure your Roblox Player's branding [Automated] | 1 (Warning) |
+| configureRobloxStudioBranding | Configure your Roblox Studio's branding [Automated] | 1 (Warning) |
+| configureAppTranslations | Configure the bootstrap's translations [Automated] | 2 (Caution) |
+| importOtherModules | Import outside modules from source [Automated] | 2 (Caution) |
+| runOtherScripts | Run other scripts or commands [Automated] | 2 (Caution) |
+| configureDeathSounds | Configure your player sounds [Automated] | 1 (Warning) |
+| configurePlayerSounds | Configure your player sounds [Automated] | 1 (Warning) |
+| configureCursors | Configure your cursors [Automated] | 1 (Warning) |
+| configureAvatarMaps | Configure your avatar maps [Automated] | 1 (Warning) |
+| generateModsManifest | Get information about all your installed mods | 0 (Normal) |
+| displayNotification | Send notifications through OrangeLoader | 1 (Warning) |
+| getRobloxAppSettings | Get information about the Roblox client such as the logged in user, accessible policies and settings. | 2 (Caution) |
+| getRobloxLogFolderSize | Get current size of the Roblox Logs folder | 0 (Normal) |
+| grantFileEditing | Grant permissions to read/edit other files | 3 (Dangerous) |
+| grantMaximumAbility | Grant full control to Python APIs with no sense of security. | 4 (Extreme) |
+| allowAccessingPythonFiles | Allow access to other Python files | 2 (Caution) |
+| sendDiscordWebhookMessage | Send messages through your Discord Webhooks | 1 (Warning) |
+| sendBloxstrapRPC | Send requests through Bloxstrap RPC | 2 (Caution) |
+| getLatestRobloxVersion | Get the latest Roblox version | 0 (Normal) |
+| getInstalledRobloxVersion | Get the currently installed Roblox version | 1 (Warning) |
+| getLatestOppositeRobloxVersion | Get the latest version of the opposite application (Roblox Player → Studio, Studio → Player) | 1 (Warning) |
+| getOppositeInstalledRobloxVersion | Get the current version of the opposite application (Roblox Player → Studio, Studio → Player) | 1 (Warning) |
+| getRobloxInstallationFolder | Get the Roblox installation folder | 2 (Caution) |
+| getIfRobloxIsOpen | Get if the Roblox client is open | 1 (Warning) |
+| getIfModIsEnabled | Get if a mod is enabled or not. | 1 (Warning) |
+| endRoblox | End the Roblox Instance | 2 (Caution) |
+| endOppositeRoblox | End the opposite of Roblox Instance (like Roblox Studio if running Roblox Player) | 2 (Caution) |
+| enableMod | Enable a mod on your behalf. | 2 (Caution) |
+| disableMod | Disable a mod on your behalf. | 1 (Warning) |
+| getFastFlagConfiguration | Get and view your Roblox client flags | 1 (Warning) |
+| setFastFlagConfiguration | Change your Roblox client flags | 2 (Caution) |
+| saveFastFlagConfiguration | Change your Roblox client flags (with saving) | 2 (Caution) |
+| getMainConfiguration | View your bootstrap configuration file | 1 (Warning) |
+| setMainConfiguration | Set your bootstrap configuration within executable | 2 (Caution) |
+| saveMainConfiguration | Edit and save your bootstrap configuration file | 3 (Dangerous) |
+| getIfRobloxLaunched | Get if Roblox has launched from the bootstrap | 0 (Normal) |
+| getLatestRobloxPid | Get the current latest Roblox window's PID | 1 (Warning) |
+| getOpenedRobloxPids | Get all the currently opened Roblox PIDs | 1 (Warning) |
+| getCurrentRobloxPid | Get the current Roblox PID connected | 1 (Warning) |
+| getRobloxThumbnailURL | Get the special logo mod image URL | 0 (Normal) |
+| changeRobloxWindowSizeAndPosition | Change the Roblox Window Size and Position | 2 (Caution) |
+| setRobloxWindowTitle | Set the Roblox Window Title [Windows Only] | 1 (Warning) |
+| setRobloxWindowIcon | Set the Roblox Window Icon [Windows Only] | 1 (Warning) |
+| focusRobloxWindow | Focus the Roblox Window to the top window | 2 (Caution) |
+| getIfOSSupported | Get if your operating system version is within a certain version. | 0 (Normal) |
+| getIfPythonSupported | Get if your Python executable is supported. | 0 (Normal) |
+| getIfConnectedToInternet | Get if your computer is connected to the internet. | 1 (Warning) |
+| getIf32BitWindows | Get if your computer is 32 bit of Windows. | 0 (Normal) |
+| getConnectedUserInfo | Get game user information from OrangeBlox | 1 (Warning) |
+| getIfConnectedToGame | Get if you connected to a Roblox game | 0 (Normal) |
+| getCurrentPlaceInfo | Get game information from internal OrangeBlox | 1 (Warning) |
+| createAppLock | Create an app lock to use between mod script instances | 1 (Warning) |
+| unzipFile | Gain access to unzip files that it may have access to. | 2 (Caution) |
+| getRequest | Make a GET request to any website. | 1 (Warning) |
+| postRequest | Make a POST request to any website. | 2 (Caution) |
+| deleteRequest | Make a DELETE request to any website. | 2 (Caution) |
+| reprepareRoblox | Receive the ability to restart preparation when Roblox is not opened. | 2 (Caution) |
+| getConfiguration | Get data in a separate configuration | 0 (Normal) |
+| setConfiguration | Store data in a separate configuration | 0 (Normal) |
+| getDebugMode | Get if the bootstrap is in Debug Mode | 0 (Normal) |
+| getVersion | Get the current version of itself. | 0 (Normal) |
+| getName | Get the current displayed name of itself. | 0 (Normal) |
+| getModScriptId | Get the current mod script id of itself. | 0 (Normal) |
+| printSuccessMessage | Print a console in green (indicates success) | 0 (Normal) |
+| printMainMessage | Print a console in the standard white color | 0 (Normal) |
+| printColoredMessage | Print a message on the python console using an ANSI 256 bit color number. | 0 (Normal) |
+| printErrorMessage | Print a console in red (indicates an error) | 0 (Normal) |
+| printYellowMessage | Print a console in a yellow text (indicates a warning) | 0 (Normal) |
+| about | Get bootstrap info | 0 (Normal) |
 
 ### Auto-Detected Permissions
 Some permissions may be auto-detected due to keep security and would always let the user know through the Mods Manager. This is a list of permissions that may appear here:
 | Key | Detection | Level |
 | --- | --- | --- |
+| fastFlagConfiguration | "FastFlagConfiguration.json" | 3 [Dangerous] |
+| configuration | "Configuration.json" | 3 [Dangerous] |
 | editMainExecutable | "Main.py" | 4 [Extreme] |
 | editRobloxFastFlagInstallerExecutable | "RobloxFastFlagInstaller.py" | 4 [Extreme] |
 | editOrangeAPIExecutable | "OrangeAPI.py" | 4 [Extreme] |
 | editModScript | "ModScript.py" | 4 [Extreme] |
 | usageOfRobloxFastFlagsInstaller | "RobloxFastFlagsInstaller" | 3 [Dangerous] |
-| fastFlagConfiguration | "FastFlagConfiguration" | 3 [Dangerous] |
-| configuration | "Configuration.json" | 3 [Dangerous] |
+| notifications | "AppNotification" | 1 [Warning] |
+| configureModModes | "Mods" | 2 [Caution] |
+| configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
+| configureRobloxStudioBranding | "RobloxStudioBrand" | 1 [Warning] |
+| configureAppTranslations | "Translations" | 2 [Caution] |
 | importOtherModules | "importlib" | 2 [Caution] |
 | runOtherScripts | "subprocess" | 2 [Caution] |
-| configureModModes | "Mods" | 2 [Caution] |
-| notifications | "AppNotification" | 1 [Warning] |
-| configureRobloxBranding | "RobloxBrand" | 1 [Warning] |
 | configureDeathSounds | "DeathSounds" | 1 [Warning] |
 | configurePlayerSounds | "PlayerSounds" | 1 [Warning] |
 | configureCursors | "Cursors" | 1 [Warning] |
@@ -662,6 +698,18 @@ Get all the currently opened Roblox PIDs
 roblox_pids = OrangeAPI.getOpenedRobloxPids() # -> ["6969", "1234"]
 ```
 
+#### OrangeAPI.getCurrentRobloxPid()
+Permission: getCurrentRobloxPid<br>
+Level: 1 [Warning]<br>
+Get the current connected Roblox Pid
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+roblox_pid = OrangeAPI.getCurrentRobloxPid() # -> "6969"
+```
+
 #### OrangeAPI.getRobloxAppSettings()
 Permission: getRobloxAppSettings<br>
 Level: 2 [Caution]<br>
@@ -699,6 +747,54 @@ Get if Roblox was launched by the bootstrap yet. [Useful for determining if Robl
 
 ```python 
 is_roblox_launched = OrangeAPI.getIfRobloxLaunched() # -> False
+```
+
+#### OrangeAPI.getConnectedUserInfo()
+Permission: getConnectedUserInfo<br>
+Level: 1 [Warning]<br>
+Get game user information from OrangeBlox
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+response = OrangeAPI.getConnectedUserInfo() # -> dict
+```
+
+#### OrangeAPI.getIfConnectedToGame()
+Permission: getIfConnectedToGame<br>
+Level: 0 [Normal]<br>
+Get if you connected to a Roblox game
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+response = OrangeAPI.getIfConnectedToGame() # -> bool
+```
+
+#### OrangeAPI.getCurrentPlaceInfo()
+Permission: getCurrentPlaceInfo<br>
+Level: 1 [Warning]<br>
+Get game information from internal OrangeBlox
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+response = OrangeAPI.getCurrentPlaceInfo() # -> dict
+```
+
+#### OrangeAPI.createAppLock(name: str="ScriptLock")
+Permission: createAppLock<br>
+Level: 1 [Warning]<br>
+Create an app lock to use between mod script instances (where, if true, script take control, otherwise, other script instance takes control)
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+app_lock = OrangeAPI.createAppLock("MainScriptHandling") # -> bool
 ```
 
 ### Roblox Controls
@@ -762,6 +858,30 @@ Reprepare Roblox again if not opened. It is useful if your script has changed th
 
 ```python 
 response = OrangeAPI.reprepareRoblox() # -> Response
+```
+
+#### OrangeAPI.endRoblox(pid: str="")
+Permission: endRoblox<br>
+Level: 2 [Caution]<br>
+End Roblox instances using a pid. [Warning, this may end the mod script after]
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+ended_roblox = OrangeAPI.endRoblox() # -> Response
+```
+
+#### OrangeAPI.endOppositeRoblox(pid: str="")
+Permission: endOppositeRoblox<br>
+Level: 2 [Caution]<br>
+End the opposite Roblox instances using a pid.
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+ended_opposite_roblox = OrangeAPI.endOppositeRoblox() # -> Response
 ```
 
 ### Configuration
@@ -893,6 +1013,18 @@ Get the id of mod script used!
 
 ```python 
 mod_script_id = OrangeAPI.getModScriptId() # -> "Template"
+```
+
+#### OrangeAPI.getRobloxThumbnailURL(studio: bool=None)
+Permission: getRobloxThumbnailURL<br>
+Level: 0 [Normal]<br>
+Get the Roblox Tilt Logo based on the User's Special Mods Settings
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.0+
+
+```python 
+roblox_thumb_url = OrangeAPI.getRobloxThumbnailURL() # -> "https://obx.efaz.dev/Mods/RobloxBrand/Original/AppIcon.png"
 ```
 
 ### Printing/Logging
