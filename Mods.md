@@ -178,6 +178,10 @@ These permissions are for allowing requirements from the bootstrap while letting
 | getVersion | Get the current version of itself. | 0 (Normal) |
 | getName | Get the current displayed name of itself. | 0 (Normal) |
 | getModScriptId | Get the current mod script id of itself. | 0 (Normal) |
+| getOrangeBloxName | Get the name of OrangeBlox set! | 0 (Normal) |
+| getOrangeBloxEmoji | Get the emoji set for OrangeBlox! | 0 (Normal) |
+| getOrangeBloxColorAnsi | Get the ANSI color set for OrangeBlox! | 0 (Normal) |
+| getOrangeBloxColorHex | Get the HEX color set for OrangeBlox! | 0 (Normal) |
 | printSuccessMessage | Print a console in green (indicates success) | 0 (Normal) |
 | printMainMessage | Print a console in the standard white color | 0 (Normal) |
 | printColoredMessage | Print a message on the python console using an ANSI 256 bit color number. | 0 (Normal) |
@@ -1013,6 +1017,46 @@ Get the id of mod script used!
 
 ```python 
 mod_script_id = OrangeAPI.getModScriptId() # -> "Template"
+```
+
+#### OrangeAPI.getOrangeBloxName()
+Get the name of OrangeBlox set!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.5g+
+
+```python 
+orangeblox_name = OrangeAPI.getOrangeBloxName() # -> "OrangeBlox"
+```
+
+#### OrangeAPI.getOrangeBloxEmoji()
+Get the emoji set for OrangeBlox!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.5g+
+
+```python 
+orangeblox_emoji = OrangeAPI.getOrangeBloxEmoji() # -> "🍊"
+```
+
+#### OrangeAPI.getOrangeBloxColorAnsi()
+Get the ANSI color set for OrangeBlox!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.5g+
+
+```python 
+orangeblox_color_ansi = OrangeAPI.getOrangeBloxColorAnsi() # -> 202
+```
+
+#### OrangeAPI.getOrangeBloxColorHex()
+Get the HEX color set for OrangeBlox!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.4.5g+
+
+```python 
+orangeblox_color_hex = OrangeAPI.getOrangeBloxColorHex() # -> "#ff4b00"
 ```
 
 #### OrangeAPI.getRobloxThumbnailURL(studio: bool=None)
