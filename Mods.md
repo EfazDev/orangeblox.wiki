@@ -13,6 +13,7 @@ Manifest.json is a JSON file used for data that can be determined by the bootstr
 | mod_script_supports | This defines the OrangeBlox version that the mod script supports. [Only available in v1.4.0+] | str | `"1.3.0"` |
 | mod_script_end_support | This defines the last OrangeBlox version that the mod script supports. [Only available in v1.4.1+] | str | `"1.4.1"` |
 | mod_script_end_support_reasoning | This defines why that the mod script end supports that version. [Only available in v1.4.1+] | str | `"The extension is now integrated inside the bootstrap!"` |
+| python_version | This defines the required Python version needed to run the mod script. [Only available in v2.5.0+] | str | `"3.0.0"` |
 | mod_script_does_not_support_windows | This defines that the mod script does not support Windows. [Only available in v1.4.5+] | bool | `false` |
 | mod_script_does_not_support_macos | This defines that the mod script does not support macOS. [Only available in v1.4.5+] | bool | `false` |
 | ignore_transfer_of_files | This is a list of file names to ignore when adding the mod to the Roblox Content/ExtraControl folder. [Only available in v1.4.5+] | list | `["Abc.png", "abd.png"]` |
@@ -125,6 +126,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | configureCursors | Configure your cursors [Automated] | 1 (Warning) |
 | configureAvatarMaps | Configure your avatar maps [Automated] | 1 (Warning) |
 | generateModsManifest | Get information about all your installed mods | 0 (Normal) |
+| generateModOrder | Get information about the install arrangement of your mods | 0 (Normal) |
 | displayNotification | Send notifications through OrangeLoader | 1 (Warning) |
 | getRobloxAppSettings | Get information about the Roblox client such as the logged in user, accessible policies and settings. | 2 (Caution) |
 | getRobloxLogFolderSize | Get current size of the Roblox Logs folder | 0 (Normal) |
@@ -452,6 +454,23 @@ mods = OrangeAPI.generateModsManifest() # ->
 #         "permissions": ["onGameDisconnected", "sendBloxstrapRPC"],
 #         "python_modules": ["requests"]
 #     }
+# ]
+```
+
+#### OrangeAPI.generateModOrder()
+Permission: generateModOrder<br>
+Level: 0 [Normal]<br>
+Get the order in which the user's mods are installed!
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.5.0+
+
+```python 
+mods = OrangeAPI.generateModOrder() # -> 
+# [
+#     "Template",
+#     "Another Mod",
+#     "Yet Another Mod"
 # ]
 ```
 
