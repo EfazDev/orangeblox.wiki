@@ -135,6 +135,8 @@ These permissions are for allowing requirements from the bootstrap while letting
 | allowAccessingPythonFiles | Allow access to other Python files | 2 (Caution) |
 | sendDiscordWebhookMessage | Send messages through your Discord Webhooks | 1 (Warning) |
 | sendBloxstrapRPC | Send requests through Bloxstrap RPC | 2 (Caution) |
+| joinRobloxGame | Join a Roblox Game based on a Place ID! [Roblox Player Only] | 2 (Caution) |
+| restartRoblox | Restart the Roblox Instance | 2 (Caution) |
 | getLatestRobloxVersion | Get the latest Roblox version | 0 (Normal) |
 | getInstalledRobloxVersion | Get the currently installed Roblox version | 1 (Warning) |
 | getLatestOppositeRobloxVersion | Get the latest version of the opposite application (Roblox Player → Studio, Studio → Player) | 1 (Warning) |
@@ -881,6 +883,30 @@ Reprepare Roblox again if not opened. It is useful if your script has changed th
 
 ```python 
 response = OrangeAPI.reprepareRoblox() # -> Response
+```
+
+#### OrangeAPI.restartRoblox()
+Permission: restartRoblox<br>
+Level: 2 [Caution]<br>
+Restart the Roblox Instance
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.5.0+
+
+```python 
+response = OrangeAPI.restartRoblox() # -> bool
+```
+
+#### OrangeAPI.joinRobloxGame(place_id: int, game_instance_id: str=None, launch_data: str="")
+Permission: joinRobloxGame<br>
+Level: 2 [Caution]<br>
+Join a Roblox Game based on a Place ID! [Roblox Player Only]
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.5.0+
+
+```python 
+response = OrangeAPI.joinRobloxGame(place_id=4842364293, game_instance_id="e27f4a91-49a7-4dbf-be48-9b4c7b556c44") # -> bool
 ```
 
 #### OrangeAPI.endRoblox(pid: str="")
