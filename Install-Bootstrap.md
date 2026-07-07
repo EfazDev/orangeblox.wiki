@@ -1,6 +1,6 @@
 ## Requirements
 1. [Latest ZIP of OrangeBlox](https://github.com/EfazDev/orangeblox/releases/latest)
-2. [Windows 10.0.17134+ (April 2018)](https://www.microsoft.com/en-us/software-download/) or [macOS 10.13+ (High Sierra)](https://apps.apple.com/us/app/macos-high-sierra/id1246284741)
+2. [Windows 10.0.17134+ (April 2018)](https://www.microsoft.com/en-us/software-download/) or [macOS 10.15+ (Catalina)](https://apps.apple.com/us/app/macos-catalina/id1466841314)
 3. [Python 3.11+](https://www.python.org/downloads/) (You may install Python 3.14.0 from InstallPython.bat (Windows) or from InstallPython.sh (macOS))
 4. Python Modules: <br>
    macOS: pip install pypresence pyobjc-core pyobjc-framework-Quartz pyobjc-framework-Cocoa posix-ipc requests plyer psutil <br>
@@ -9,10 +9,10 @@
 ## Download Latest Version
 To download the latest version of OrangeBlox, go to the GitHub Repository, go to the Releases tab and download the latest release as a ZIP file (from Source Code).
 
-<img width="710" alt="image" src="https://github.com/user-attachments/assets/b2f2767f-1a70-47c5-9bb6-917872eb9d14" />
+<img width="741" height="344" alt="image" src="https://github.com/user-attachments/assets/61b0631e-a392-4666-9d29-f8775421c009" />
 
 ## Install Python
-To install Python, go to https://python.org/downloads/ and then download Python. Once you have downloaded the file, run it and then complete the installation process. You may also download Python by running InstallPython.bat (Windows) or InstallPython.sh (macOS) inside the zip file.
+To install Python, go to https://python.org/downloads/ and then download Python. Once you have downloaded the file, run it and then complete the installation process. You may also download Python by running InstallPython.bat (Windows) or InstallPython.command (macOS) inside the zip file.
 
 <img width="645" alt="image" src="https://github.com/user-attachments/assets/c88e9433-ce23-4481-9dc3-bcc84c98231a">
 
