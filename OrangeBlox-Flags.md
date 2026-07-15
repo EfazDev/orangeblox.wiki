@@ -1,6 +1,6 @@
 OrangeBlox flags are the configuration system that is used from OrangeBlox and originally started back in the start of Efaz's Roblox Bootstrap v1.0.0. A lot of changes of happened and this guide will give more details to tell which flag tells which. It's useful if you want to set up a configuration for OrangeBlox and loading it through Sync from Configuration.
 
-## Flags Chart (Based on v2.6.0a)
+## Flags Chart (Based on v2.6.0e)
 | Flag Name | Type | Description |
 |-----------|------|-------------|
 | **EFlagRobloxStudioFlags** | `dict[str, Any]` | FFlags used and added when launching the Roblox Studio. |
@@ -68,6 +68,7 @@ OrangeBlox flags are the configuration system that is used from OrangeBlox and o
 | **EFlagShowRunningGameInTitle** | `bool` | Displays the currently running game name in the application title bar. (Windows only) |
 | **EFlagShowDisplayNameInTitle** | `bool` | Displays the user's display name in the application title bar. (Windows only) |
 | **EFlagSimplifiedEfazRobloxBootstrapPromptUI** | `bool` | Uses a simplified UI for the Bootstrap update/launch prompt. (obsolete in v2.0.0+) |
+| **EFlagDisableRobloxReopenAfterRestart** | `bool` | Disable reopening Roblox after restart/sleep (macOS only) |
 | **EFlagSkipEfazRobloxBootstrapPromptUI** | `bool` | Skips the Bootstrap UI prompt entirely. (obsolete in v2.0.0+) |
 | **EFlagDisableBootstrapChecks** | `bool` | Disables validation and integrity checks during bootstrapper launch. |
 | **EFlagDisablePythonUpdateChecks** | `bool` | Disables background checking for Python updates. |
