@@ -1,6 +1,6 @@
 OrangeBlox flags are the configuration system that is used from OrangeBlox and originally started back in the start of Efaz's Roblox Bootstrap v1.0.0. A lot of changes of happened and this guide will give more details to tell which flag tells which. It's useful if you want to set up a configuration for OrangeBlox and loading it through Sync from Configuration.
 
-## Flags Chart (Based on v2.6.0e)
+## Flags Chart (Based on v2.6.0j)
 | Flag Name | Type | Description |
 |-----------|------|-------------|
 | **EFlagRobloxStudioFlags** | `dict[str, Any]` | FFlags used and added when launching the Roblox Studio. |
@@ -77,10 +77,11 @@ OrangeBlox flags are the configuration system that is used from OrangeBlox and o
 | **EFlagEnableTkinterDockMenu** | `EFlagEnableGUIOptionMenus` | Points Tkinter menu settings to the primary GUI option menus flag. (macOS only) |
 | **EFlagEnableGUIOptionMenus** | `bool` | Enables standard graphical user interface option menus. (macOS only) |
 | **EFlagAllowFullDebugMode** | `bool` | Allows complete, unrestricted debug mode functionality. |
+| **EFlagBeginMenuCursorAtStart** | `bool` | Instead of starting the selection menu pointer at the end, put it at the start. |
 | **EFlagRobloxClientChannel** | `str` | Specifies the deployment channel for the Roblox Player (e.g., LIVE). |
 | **EFlagDisableRobloxUpdateChecks** | `bool` | Skips checking for standard Roblox client updates. |
 | **EFlagRobloxStudioClientChannel** | `str` | Specifies the deployment channel for Roblox Studio. |
-| **EFlagDisableSecureHashSecurity** | `bool` | Bypasses secure file hashing and security integrity checks. |
+| **EFlagDisableSecureHashSecurity** | `bool` | Bypasses secure file hashing and security integrity checks. (obsolete in v2.6.0h+) |
 | **EFlagDisableSettingsAccess** | `bool` | Locks or disables user access to the OrangeBlox settings menu. |
 | **EFlagRobloxLinkShortcuts** | `dict[str, dict[str, Any]]` | Configuration dictionary for managing Roblox Link Shortcuts. |
 | **EFlagRobloxCodesigningName** | `str` | The code-signing certificate name to sign Roblox with. (macOS only) |
