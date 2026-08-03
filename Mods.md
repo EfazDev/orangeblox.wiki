@@ -620,7 +620,7 @@ roblox_logs_size = OrangeAPI.getRobloxLogFolderSize() # -> "1 KB"
 roblox_logs_size_static = OrangeAPI.getRobloxLogFolderSize(static=True) # -> 1000
 ```
 
-#### OrangeAPI.getLatestRobloxVersion(channel: str="LIVE")
+#### OrangeAPI.getLatestRobloxVersion(channel: str="LIVE", binary_type: str="*")
 Permission: getLatestRobloxVersion<br>
 Level: 0 [Normal]<br>
 This pings the Roblox servers to get what's the latest Roblox version in a channel.
