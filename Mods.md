@@ -137,7 +137,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | sendBloxstrapRPC | Send requests through Bloxstrap RPC | 2 (Caution) |
 | joinRobloxGame | Join a Roblox Game based on a Place ID! [Roblox Player Only] | 2 (Caution) |
 | restartRoblox | Restart the Roblox Instance | 2 (Caution) |
-| getLatestRobloxVersion | Get the latest Roblox version | 0 (Normal) |
+| getLatestRobloxVersion | Get the latest Roblox version | 1 (Warning) |
 | getInstalledRobloxVersion | Get the currently installed Roblox version | 1 (Warning) |
 | getLatestOppositeRobloxVersion | Get the latest version of the opposite application (Roblox Player → Studio, Studio → Player) | 1 (Warning) |
 | getOppositeInstalledRobloxVersion | Get the current version of the opposite application (Roblox Player → Studio, Studio → Player) | 1 (Warning) |
@@ -622,7 +622,7 @@ roblox_logs_size_static = OrangeAPI.getRobloxLogFolderSize(static=True) # -> 100
 
 #### OrangeAPI.getLatestRobloxVersion(channel: str="LIVE", binary_type: str="*")
 Permission: getLatestRobloxVersion<br>
-Level: 0 [Normal]<br>
+Level: 1 [Warning]<br>
 This pings the Roblox servers to get what's the latest Roblox version in a channel.
 
 ```python 
