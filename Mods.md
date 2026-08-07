@@ -73,6 +73,9 @@ These permissions are for detecting events from the Roblox logs from the RobloxF
 | onGameLog | Detect when a new normal log was made from a game | `str - Any` | 2 [Caution] |
 | onGameWarning | Detect when a new warning log was made from a game | `str - Any` | 2 [Caution] |
 | onGameError | Detect when a new error log was made from a game | `str - Any` | 2 [Caution] |
+| onRobloxOutput | Detect when a new normal log was made from Roblox | `str - Any` | 2 [Caution] |
+| onRobloxWarning | Detect when a new warning log was made from Roblox | `str - Any` | 2 [Caution] |
+| onRobloxError | Detect when a new error log was made from Roblox | `str - Any` | 2 [Caution] |
 | onSaveRobloxChannel | Detect when Roblox has saved the client channel [v2.2.0+] | `dict - {"channel": "LIVE", "name": "com.roblox.RobloxPlayer", "baseUrl": "www.roblox.com"}` | 1 [Warning] |
 | onUserLogin | Detect when the user is logged on the client [v2.2.0+] | `None` | 1 [Warning] |
 | onWebSocketFailing | Detect when the Roblox websocket is beginning to fail [v2.2.0+] | `dict - {"id": 1, "err_message_1": "Error message 1", "err_message_2": "Error message 2"}` | 1 [Warning] |
