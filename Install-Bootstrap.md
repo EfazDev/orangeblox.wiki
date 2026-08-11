@@ -33,6 +33,6 @@ Let's extract all files into a new folder! For macOS, you would just open the ZI
 > It is important that you also follow this instruction!! If you see only a folder named orangeblox-main, open it since that's where most the actual files are.
 
 ## Let's Install Now!
-Now, if you're now ready, you may run Install.py! Complete the installation process by answering the questions by typing `y` or `n`! Thank you for installing OrangeBlox!
+Now, if you're now ready, you may run Install.py (can also run by running Install.command (macOS) or Install.bat (Windows))! Complete the installation process by answering the questions by typing `y` or `n`! Thank you for installing OrangeBlox!
 
 <img width="597" alt="Screenshot 2025-05-05 at 7 13 59 PM" src="https://github.com/user-attachments/assets/dc705cba-b76e-4ce0-9798-c2535b69e14f" />
