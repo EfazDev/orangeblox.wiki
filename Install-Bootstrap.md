@@ -1,7 +1,7 @@
 ## Requirements
 1. [Latest ZIP of OrangeBlox](https://github.com/EfazDev/orangeblox/releases/latest)
 2. [Windows 10.0.17134+ (April 2018)](https://www.microsoft.com/en-us/software-download/) or [macOS 10.15+ (Catalina)](https://apps.apple.com/us/app/macos-catalina/id1466841314)
-3. [Python 3.11+](https://www.python.org/downloads/) (You may install Python 3.14.0 from InstallPython.bat (Windows) or from InstallPython.sh (macOS))
+3. [Python 3.11+](https://www.python.org/downloads/) (You may install Python 3.14.7 from InstallPython.bat (Windows) or from InstallPython.sh (macOS))
 4. Python Modules: <br>
    macOS: pip install pypresence pyobjc-core pyobjc-framework-Quartz pyobjc-framework-Cocoa posix-ipc requests plyer psutil <br>
    Windows: pip install pypresence requests pywin32 plyer psutil
