@@ -192,6 +192,7 @@ These permissions are for allowing requirements from the bootstrap while letting
 | printSuccessMessage | Print a console in green (indicates success) | 0 (Normal) |
 | printMainMessage | Print a console in the standard white color | 0 (Normal) |
 | printColoredMessage | Print a message on the python console using an ANSI 256 bit color number. | 0 (Normal) |
+| printGradientMessage | Print a message on the python console using color stops (HEX values) and an angle (useful for messages with newlines). | 0 (Normal) |
 | printErrorMessage | Print a console in red (indicates an error) | 0 (Normal) |
 | printYellowMessage | Print a console in a yellow text (indicates a warning) | 0 (Normal) |
 | about | Get bootstrap info | 0 (Normal) |
@@ -1150,6 +1151,16 @@ Print a message on the python console using an ANSI 256 bit color number.
 
 ```python 
 OrangeAPI.printColoredMessage("Hello World!", 202) # -> None
+```
+
+#### OrangeAPI.printGradientMessage(mes: str, color_stops: typing.List[str], angle: int=0)
+Print a message on the python console using color stops (HEX values) and an angle (useful for messages with newlines).
+
+> [!IMPORTANT]
+> This function is only available in OrangeAPI v2.6.0+
+
+```python 
+OrangeAPI.printGradientMessage("Hello!\nWorld,\nEveryone!", ["#ff0000", "#00ff00", "#0000ff"], 45) # -> None
 ```
 
 #### OrangeAPI.printErrorMessage(mes: str)
